@@ -34,6 +34,30 @@
   "title": "A safety layer for AI agents that is checked like a chip"
  },
  {
+  "id": "dengue-mosquito-photo-counter",
+  "createdAt": "2026-11-12T06:00:00Z",
+  "needs": "Public mosquito photo datasets, a phone camera and one GPU; a mosquito-control or health-ministry partner for real trap photos in semester 2.",
+  "novelty": "What is useful: a tool that turns a phone photo of a trap's sticky sheet into a species count in seconds, and a map that shows where dangerous mosquitoes are rising. You build it from existing parts: an open object detector fine-tuned on public mosquito photo sets, a counting step, and a simple web dashboard. No trap or sensor building; you work with photos.",
+  "problem": "Dengue is spreading to new places, including warmer parts of the Mediterranean, and health teams still identify trapped mosquitoes one by one under a microscope, which takes days and rare experts, so outbreaks are spotted late.",
+  "related": [
+   "MAST-CloudNet: IoT-Enabled Acoustic Trap With Real-Time AI Surveillance of Aedes"
+  ],
+  "scope": "Semester 1: collect public mosquito image datasets, fine-tune and compare two open detectors, add counting and a 'photo too blurry' check, and measure accuracy per species. Semester 2: test on real sticky-sheet photos from a mosquito-control or public-health partner, compare with expert counts, and build the hotspot dashboard with weekly maps. Ends with a working phone-photo-to-map demo tested against expert counts.",
+  "title": "A photo-based mosquito counter and dengue hotspot map"
+ },
+ {
+  "id": "drone-hidden-motion-finder",
+  "createdAt": "2026-11-19T06:00:00Z",
+  "needs": "Public drone video datasets and a normal GPU; a borrowed consumer drone is optional for a live demo. No sensor or hardware building.",
+  "novelty": "Useful because it turns an ordinary drone's video into an automatic 'something is moving there' alert, using only video-processing methods she already knows: frame stabilization, motion estimation (optical flow), long time windows that make faint movement stand out, and motion magnification for tiny motions such as breathing. She would build a pipeline plus a simple map viewer that marks likely targets on recorded flights, and measure how many hidden targets it finds and how many false alerts it raises.",
+  "problem": "Search teams, rangers and anti-poaching patrols fly drones over forests, but a lost hiker, an injured person or a poacher is tiny, camouflaged and hidden among leaves moving in the wind. Watching hours of video by eye misses them, and time matters: survival chances drop fast in the first day.",
+  "related": [
+   "trACT: temporal revelation Airborne Camera Trap"
+  ],
+  "scope": "Semester 1: collect public drone videos (wildlife, search-and-rescue and people-in-forest datasets), rebuild a basic pipeline from open tools (stabilize, remove drone and wind motion, highlight small movements, flag candidates), and set up a fair test with labeled targets. Semester 2: add an off-the-shelf detector to tell people from animals, try thermal video where available, tune to cut false alerts, and finish with a working demo that replays real flights and shows each detection with a confidence score. Would suit Prof. Giryes's group's strengths in computer vision and reliable networks.",
+  "title": "Drone video that spots hidden movement (people or animals under trees)"
+ },
+ {
   "id": "free-signal-flash-flood-warning",
   "createdAt": "2026-10-10T08:00:00Z",
   "needs": "A laptop; an existing cellular-link dataset (from your lab or the open OpenMRG Gothenburg dataset), free public GPS-station data, crowdsourced weather-station data, and official records of past floods, storms and heat waves. No sensor building.",
@@ -53,6 +77,18 @@
   "title": "Early warning for extreme weather from free signals: floods, strong winds and heat waves"
  },
  {
+  "id": "gps-interference-watch",
+  "createdAt": "2026-11-05T06:00:00Z",
+  "needs": "Open OpenSky data and a laptop or small cloud server. No hardware or sensor building.",
+  "novelty": "What is useful: an always-on map showing where and when GPS cannot be trusted, for pilots, ports and emergency services. You build it from existing parts: open aircraft position broadcasts, simple physics checks (impossible jumps, altitude mismatch), and light ML on top to catch subtler cases, ending in a dashboard. It is radio signals used as a sensor, like your rain-from-cell-links work.",
+  "problem": "Fake and jammed GPS now affects airliners and ships far from war zones, including over Israel and the Eastern Mediterranean, and public maps likely undercount events.",
+  "related": [
+   "Global Incidents of Aviation Spoofing in 2024-2025 Detected with Automatic Dependent Surveillance Broadcast"
+  ],
+  "scope": "Semester 1: pull historical aircraft data from the OpenSky Network, build the physics checks, reproduce known events from the Stanford paper as a test, and draft the map. Semester 2: add ML for subtle cases, run it live over the Eastern Mediterranean for several weeks, measure false alarms, and check against the public tools and any ship position data. Ends with a working live dashboard.",
+  "title": "A live GPS-interference watch built from open aircraft signals"
+ },
+ {
   "id": "look-to-listen-hearing-glasses",
   "createdAt": "2026-10-31T11:45:00Z",
   "needs": "Two clip-on lavalier mics into ONE stereo USB audio interface (one shared clock, so ear-to-ear timing is valid; two separate USB mics won't work), a USB webcam on a headband or cap facing forward, closed headphones (avoid feedback), a laptop running Python (sounddevice for the low-latency audio callback, OpenCV + MediaPipe in a parallel video thread). Optional: public binaural room impulse responses and clean speech corpora to simulate two-ear training mixtures; Colab or a university GPU for the small network; 10–15 volunteers for the listening test (ethics approval if needed). Recorded test clips can also come from the EasyCom glasses dataset.",
@@ -68,6 +104,19 @@
   ],
   "scope": "Two semesters, built in stages so there is always a working demo. Stage 1 (weeks 1–5): plumbing: stereo mics in, headphones out, live; face tracking shown on screen; measure end-to-end delay and keep measuring it. Stage 2 (weeks 6–12), the guaranteed core demo, no training: map the centred face's position to a direction; build a hand-tuned mask from ear-to-ear time and level differences matching that direction; add a Wiener post-filter and the α 'naturalness' slider. Result: look at someone and hear them more clearly, live. End of semester 1: demo plus mid-project report. Stage 3 (semester 2, weeks 1–4): lip gate: only boost when the target's mouth is moving, to cut other talkers standing in the same direction. Stage 4 (weeks 5–9, stretch): a tiny causal network that predicts the mask from two-ear spectrograms plus the cues, trained on simulated two-ear mixtures (clean speech passed through public binaural room recordings at known directions); compare with the hand-tuned mask. Stage 5 (weeks 10–13): evaluation: objective scores on recorded clips (STOI, PESQ, SI-SDR), the delay-vs-quality trade-off, and a live listening test with 10–15 volunteers comparing off / on / on with natural mix for clarity, effort and naturalness. Known limits to report honestly: two mics cannot fully separate two people in the same direction (the lip gate helps); delay must stay low (short frames of about 16–32 ms, causal processing only).",
   "title": "Look-to-listen: a live, wearable demo that boosts the voice you're looking at and keeps the room sounding natural"
+ },
+ {
+  "id": "phone-photo-screening-any-light",
+  "createdAt": "2026-11-26T08:00:00Z",
+  "needs": "Public Kaggle jaundice photos, open small networks, an Android phone; a neonatal clinic partner for semester 2.",
+  "novelty": "Useful because it attacks the real reason these apps fail in the field: color and lighting. She would combine existing pieces (a small open image network, standard color-calibration methods, a printed color card or the white of the eye as a reference, and a photo-quality check that says 'retake' instead of guessing) into one offline Android app.",
+  "problem": "Millions of newborns get jaundice every year (15–20 million in India alone). Missed cases can cause brain damage, but blood tests need a lab and skin meters cost thousands of dollars. Phone-photo apps exist, but they break when the phone, the room lighting or the baby's skin tone changes, so clinics can't trust them.",
+  "related": [
+   "NeoJaundice-AI: Smartphone-Based Neonatal Jaundice Detection Using Dual-Input Deep Learning and Synthetic Augmentation",
+   "AI-supported screening strategy could improve cervical cancer detection in low-resource settings"
+  ],
+  "scope": "Semester 1: start from the public newborn jaundice photo set, rebuild a baseline network, add color correction and a 'photo too poor' check, and measure how results change across simulated lighting and phones. Semester 2: with a clinic partner (ethics approval started early), compare the app with blood tests on real babies, fix what breaks, and finish with a working offline app and a short report of where it can and can't be trusted. The image-restoration side suits Prof. Giryes's group's strengths.",
+  "title": "A phone-photo health check that still works in bad light: newborn jaundice first"
  },
  {
   "id": "scam-call-voice-guard",

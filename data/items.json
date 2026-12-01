@@ -1,5 +1,1892 @@
 [
  {
+  "id": "cow-lameness-pose-video",
+  "added": "2026-11-26",
+  "authors": "Russello, van der Tol, van Henten, Kootstra (Wageningen)",
+  "date": "2025-08-14",
+  "feasibility": 2,
+  "fit": "This is motion estimation from video applied to animal welfare and farm income. A year-long project: reuse open animal pose models on public cow-walking videos, build a gait-scoring pipeline (maybe with motion magnification to show limping), and turn it into a simple barn dashboard; test with a dairy farm's camera if one agrees to share footage.",
+  "future": [
+   "Test on more farms and camera angles",
+   "Grade how lame, not just yes or no",
+   "Run continuously in the barn"
+  ],
+  "futureFrom": "inferred",
+  "kind": "Paper",
+  "needs": "Cow walking videos (public datasets or a local dairy farm), open pose models, a normal GPU.",
+  "source": "arXiv 2508.10643",
+  "summary": "Lame cows are in pain, give less milk and are often noticed late, because farmers can't watch every animal walk every day. This Wageningen team filmed cows walking past a camera, tracked nine body points (hooves, head, back) with an existing pose-tracking network, and fed those moving points into a sequence network. It picked out lame cows about 85 times in 100, better than the hand-made-feature method at 80, and needed as little as one second of walking video.",
+  "techniques": [
+   "Animal pose tracking (T-LEAP)",
+   "Keypoint paths over time",
+   "Two-way sequence network (bidirectional LSTM)"
+  ],
+  "terms": [
+   {
+    "meaning": "Limping caused by pain in the legs or hooves.",
+    "term": "Lameness"
+   },
+   {
+    "meaning": "Finding body points like joints in each video frame.",
+    "term": "Pose estimation"
+   },
+   {
+    "meaning": "A neural network that reads sequences, here the path of body points over time.",
+    "term": "LSTM"
+   }
+  ],
+  "theme": "vision",
+  "title": "Lameness detection in dairy cows using pose estimation and bidirectional LSTMs",
+  "topics": [
+   "Livestock health",
+   "Pose tracking",
+   "Video analysis",
+   "Farming"
+  ],
+  "url": "https://arxiv.org/abs/2508.10643"
+ },
+ {
+  "id": "guidenav-robot-guide-blind",
+  "added": "2026-11-26",
+  "authors": "Hwang, Yang, Monon, Giudice, Lee, Biswas, Kim (incl. UMaine VEMI Lab)",
+  "date": "2026",
+  "feasibility": 2,
+  "fit": "The robot's 'brain' is pure image processing: recognizing places from camera frames and estimating motion. A year-long project could work entirely on recorded walking videos (including the team's open dataset): build a place-recognition pipeline from existing tools, test where it fails (night, rain, crowds), and make a phone version that warns a blind walker when they drift off a learned route.",
+  "future": [
+   "Larger user studies",
+   "Handling crowds, weather and lighting changes",
+   "Adding traffic and obstacle awareness"
+  ],
+  "futureFrom": "inferred",
+  "kind": "Paper",
+  "needs": "The team's open walking dataset or her own phone videos along routes, open place-recognition models, a normal GPU; no robot needed.",
+  "source": "arXiv 2512.06147 · conference proceedings 2026",
+  "summary": "Guide dogs give blind people freedom to travel, but few blind people have one, and robot designers have had little real guidance on what such a helper must do. This team first interviewed 26 guide-dog users, cane users and trainers, and watched over 15 hours of guide-dog walks, to learn what a robot guide must actually do. They then built a four-legged robot guide that uses only a camera: a person walks the route once, and the robot later recognizes places along it and leads the way. It followed routes over a kilometer long in five outdoor places, and was tried with three guide-dog users.",
+  "techniques": [
+   "Interviews and observation of guide-dog teams",
+   "Route map stored as linked places",
+   "Image-based place recognition with smoothing over time",
+   "Relative position estimation from images"
+  ],
+  "terms": [
+   {
+    "meaning": "A robot is shown a route once and then repeats it by recognizing what it saw.",
+    "term": "Teach and repeat"
+   },
+   {
+    "meaning": "Matching the current camera image to stored images to know where you are.",
+    "term": "Visual place recognition"
+   },
+   {
+    "meaning": "Working out the camera's position and direction relative to a stored image.",
+    "term": "Pose estimation"
+   }
+  ],
+  "theme": "robotics",
+  "title": "GuideNav: User-Informed Development of a Vision-Only Robotic Navigation Assistant For Blind Travelers",
+  "topics": [
+   "Independence for blind people",
+   "Physical AI",
+   "Place recognition",
+   "Assistive robots"
+  ],
+  "url": "https://arxiv.org/abs/2512.06147"
+ },
+ {
+  "id": "neojaundice-ai-smartphone",
+  "added": "2026-11-26",
+  "authors": "Rahul Patel, Nirjala Jarpula (IIT Surat)",
+  "date": "2026-06-14",
+  "feasibility": 3,
+  "fit": "Color and image correction under bad lighting is classic image processing, which she has done in her image-enhancement work. A year-long project: start from the public jaundice photo dataset and an existing small network, attack the real weak point (different phones and room lighting) with color calibration, build the offline app, and test it with a clinic partner against blood tests.",
+  "future": [
+   "Prospective validation across Indian states",
+   "Automatic eye-region finding",
+   "Robustness to different phones and lighting"
+  ],
+  "futureFrom": "paper",
+  "kind": "Paper",
+  "needs": "Public Kaggle newborn jaundice photos, open small networks, an Android phone; a clinic partner for blood-test comparison in semester 2.",
+  "source": "arXiv 2606.20689",
+  "summary": "Newborn jaundice, a yellowing of the skin from a build-up of a waste product in the blood, affects 15 to 20 million babies a year in India alone and can cause brain damage if missed. The blood test needs a lab, and the skin-light meters cost 2,000 to 8,000 dollars. This team built a phone app that looks at photos of the baby's skin and the white of the eye, adjusts for skin tone, and runs fully offline. It got about 92 of every 100 cases right on a public photo set plus 240 clinic photos, but has not yet been tested in a real clinic trial.",
+  "techniques": [
+   "Two-input network for skin and eye photos",
+   "Color features in YCbCr",
+   "Synthetic yellowing of normal photos for training",
+   "Skin-tone normalization",
+   "Compressed model running offline on Android"
+  ],
+  "terms": [
+   {
+    "meaning": "A yellow waste product from old blood cells; too much causes jaundice.",
+    "term": "Bilirubin"
+   },
+   {
+    "meaning": "The white part of the eye, where yellowing is easy to see.",
+    "term": "Sclera"
+   },
+   {
+    "meaning": "A way to describe color as brightness plus two color-difference channels.",
+    "term": "YCbCr color space"
+   },
+   {
+    "meaning": "A family of small, fast image-recognition networks.",
+    "term": "EfficientNet"
+   }
+  ],
+  "theme": "imaging",
+  "title": "NeoJaundice-AI: Smartphone-Based Neonatal Jaundice Detection Using Dual-Input Deep Learning and Synthetic Augmentation",
+  "topics": [
+   "Newborn jaundice",
+   "Phone camera screening",
+   "Color correction",
+   "Giryes fit"
+  ],
+  "url": "https://arxiv.org/abs/2606.20689"
+ },
+ {
+  "id": "pave-cervical-ai-nine-countries",
+  "added": "2026-11-26",
+  "authors": "de Sanjosé, Schiffman et al. (PAVE Consortium, ISGlobal, NIH)",
+  "date": "2026-11-03",
+  "feasibility": 2,
+  "fit": "Large-scale proof that an image classifier can be useful in real clinics when combined with a simple test. A year-long project: use public cervix-image datasets, fine-tune an existing image model, focus on the hard engineering parts (bad lighting, blur, telling the user when the photo is too poor to judge), and package it as an offline tablet tool.",
+  "future": [
+   "Same-day screen-and-treat visits",
+   "Report accuracy per country and camera",
+   "Image-quality checks before the AI decides"
+  ],
+  "futureFrom": "inferred",
+  "kind": "News",
+  "needs": "Public cervix image datasets, open image models, a GPU; a clinical partner is optional for real-world testing.",
+  "source": "EurekAlert / ISGlobal · The Lancet Obstetrics, Gynaecology & Women's Health 2:e985",
+  "summary": "Cervical cancer is largely preventable with screening, yet in many poorer countries fewer than 15 in 100 women are screened and the usual eye check by a nurse is often wrong. In a study across nine countries with over 50,000 women, women did a simple self-swab virus test first, and those who tested positive had the cervix photographed with a portable camera that an AI model sorted into severe, unclear or normal. Combining the virus type with the AI picture rating picked out the women most at risk, and found over 500 cases of serious pre-cancer. The release gives no accuracy numbers.",
+  "techniques": [
+   "Self-collected virus tests",
+   "Portable camera photos of the cervix",
+   "Deep-learning image sorter (automated visual evaluation)",
+   "Combining test result and image rating into one risk"
+  ],
+  "terms": [
+   {
+    "meaning": "A common virus; some types cause almost all cervical cancers.",
+    "term": "HPV"
+   },
+   {
+    "meaning": "A magnifying camera used to look at the cervix.",
+    "term": "Colposcope"
+   },
+   {
+    "meaning": "Abnormal cells that can turn into cancer if not treated.",
+    "term": "Pre-cancer (CIN3+)"
+   }
+  ],
+  "theme": "imaging",
+  "title": "AI-supported screening strategy could improve cervical cancer detection in low-resource settings",
+  "topics": [
+   "Cervical cancer screening",
+   "Medical image AI",
+   "Low-resource clinics",
+   "Giryes fit"
+  ],
+  "url": "https://www.eurekalert.org/news-releases/1150233"
+ },
+ {
+  "id": "phone-audio-sleep-apnea",
+  "added": "2026-11-26",
+  "authors": "Jing Han, Tong Xia, Cecilia Mascolo (Cambridge)",
+  "date": "2026",
+  "feasibility": 3,
+  "fit": "This is her speech and audio background (Wiener filtering, MFCCs) pointed at a huge health gap. A year-long project: take the public sleep-audio recordings, reuse open speech models, build a phone app pipeline that turns a night of bedside audio into a simple risk report, and test how well it holds up when real bedroom noise (fans, partners snoring, traffic) is mixed in.",
+  "future": [
+   "Make it robust to home noise",
+   "Tell apart the different kinds of breathing stops, which it often confuses",
+   "Combine audio with other cheap sensors"
+  ],
+  "futureFrom": "paper",
+  "kind": "Paper",
+  "needs": "The public PSG-Audio dataset (194 nights of hospital audio), open speech models and a normal GPU; a phone for the demo.",
+  "source": "IEEE Journal of Biomedical and Health Informatics (2026)",
+  "summary": "Sleep apnea, where breathing keeps stopping during sleep, affects close to a billion adults worldwide, and about 8 in 10 of them don't know it. The standard test is a night in a sleep lab wired to many sensors, which is costly and slow to book. This Cambridge team asked whether plain audio, from a microphone at the throat or simply next to the bed, is enough. Using about 870 hours of recorded nights from 194 people and off-the-shelf speech AI models, they spotted breathing stops about 91 times in 100 and flagged moderate cases with very few misses.",
+  "techniques": [
+   "Splitting a night of audio into 40-second chunks",
+   "Frequency-band features (filter banks) and pre-trained speech features (HuBERT)",
+   "Sequence networks (LSTM, Conformer)",
+   "Open speech toolkit (S3PRL)"
+  ],
+  "terms": [
+   {
+    "meaning": "A condition where breathing repeatedly stops for seconds at a time during sleep.",
+    "term": "Sleep apnea"
+   },
+   {
+    "meaning": "An overnight hospital test that records breathing, heart, brain and oxygen with many sensors.",
+    "term": "Sleep lab test (polysomnography)"
+   },
+   {
+    "meaning": "A large network pre-trained on lots of speech audio that can be reused for other sound tasks.",
+    "term": "Speech foundation model (HuBERT)"
+   },
+   {
+    "meaning": "A compact summary of how much energy a sound has in each frequency band over time, similar to MFCCs.",
+    "term": "Filter-bank features"
+   }
+  ],
+  "theme": "audio",
+  "title": "Continuous Mobile Audio Monitoring for Sleep Apnea Detection",
+  "topics": [
+   "Sleep apnea",
+   "Audio screening",
+   "Speech AI reuse",
+   "Home health"
+  ],
+  "url": "https://mobile-systems.cl.cam.ac.uk/papers/JBHI26.pdf"
+ },
+ {
+  "id": "pittsburgh-near-miss-bikeshare",
+  "added": "2026-11-26",
+  "authors": "VELO.AI with CMU Mobility Data Analytics Center and City of Pittsburgh",
+  "date": "2026",
+  "feasibility": 3,
+  "fit": "Turning video into safety numbers (distance, speed, near-miss events) is a classic video-processing problem with a real payoff. A year-long project: use public cycling dashcam videos, combine an open car detector with depth and tracking to measure passing distance, and build a map that shows a city where close passes cluster.",
+  "future": [
+   "Build sensors into bikes at the factory",
+   "3D reconstruction of near-miss events",
+   "Scale to more cities"
+  ],
+  "futureFrom": "paper",
+  "kind": "News",
+  "needs": "Public cyclist dashcam or traffic-camera videos, open detection, depth and tracking models, a normal GPU.",
+  "source": "USDOT ITS Joint Program Office project page",
+  "summary": "Cities fix dangerous streets only after people get hurt, because they plan from crash records, while the many close calls that come first are never counted. This US-funded pilot put small camera-and-motion units on Pittsburgh bikeshare bikes to detect near-misses with cars, measure how close and fast cars pass, and spot potholes. They collected over 1,000 miles of riding and fed it to a city-wide model that predicts risky streets. The team says retrofitting bikes was harder than expected, and the data is not public.",
+  "techniques": [
+   "On-bike camera with on-device AI",
+   "Passing distance and speed as safety measures",
+   "Motion sensor for road surface",
+   "City-wide risk prediction model"
+  ],
+  "terms": [
+   {
+    "meaning": "A moment when a crash almost happened but didn't.",
+    "term": "Near-miss"
+   },
+   {
+    "meaning": "Running the AI model on a small device on the spot instead of in the cloud.",
+    "term": "Edge AI"
+   },
+   {
+    "meaning": "A small chip that measures shaking and turning, used here to feel potholes.",
+    "term": "Motion sensor (IMU)"
+   }
+  ],
+  "theme": "vision",
+  "title": "Informing infrastructure interventions via novel near-miss data collection",
+  "topics": [
+   "Road safety for cyclists",
+   "Video analytics",
+   "City planning",
+   "Near-miss detection"
+  ],
+  "url": "https://www.its.dot.gov/research-areas/artificial-intelligence/transportation-planning-design/projects/infrastructure-interventions-near-miss"
+ },
+ {
+  "id": "smart-river-survey-plastic-drones",
+  "added": "2026-11-26",
+  "authors": "Maria Heloisa Barbosa Borges",
+  "date": "2026-02-15",
+  "feasibility": 3,
+  "fit": "Drone and camera footage plus counting objects in video is her video-processing course applied to pollution. A year-long project: use public drone and river-camera datasets of floating litter, combine an open object detector with tracking and optical flow to count pieces and estimate how fast they move, and build a map tool that ranks river spots for barriers.",
+  "future": [
+   "Repeat surveys through rainy seasons",
+   "Automatic counting with accuracy checks",
+   "Link the map to where barriers are placed"
+  ],
+  "futureFrom": "inferred",
+  "kind": "News",
+  "needs": "Public floating-litter image and drone datasets, an open detector (e.g. YOLO) and tracker, a normal GPU; no drone build needed.",
+  "source": "CPG Click (on The Ocean Cleanup's Smart River Survey)",
+  "summary": "Most ocean plastic arrives through a small number of rivers, and cleanup barriers only work if you put them in the right spot. A river survey method described here combines drone photos, cameras with AI that spot floating plastic, and GPS floats that drift with the water. In Mumbai, the survey found that about 80% of the plastic came from 30% of the rivers, which tells cities where to put barriers first. The article gives no accuracy figures, and notes that the picture changes with heavy rain and seasons, so surveys must be repeated.",
+  "techniques": [
+   "Drone mapping photos",
+   "Cameras with AI that detect floating plastic",
+   "GPS drifters for flow paths",
+   "Time-lapse surveys over seasons",
+   "Interactive map database"
+  ],
+  "terms": [
+   {
+    "meaning": "A network that draws boxes around things it recognizes in an image, such as plastic bottles.",
+    "term": "Object detector"
+   },
+   {
+    "meaning": "A floating device that reports its position, showing where the water carries trash.",
+    "term": "Drifting GPS tracker"
+   },
+   {
+    "meaning": "Estimating how each part of an image moves between video frames.",
+    "term": "Optical flow"
+   }
+  ],
+  "theme": "robotics",
+  "title": "New Technology Tracks Every Piece of Plastic in Rivers with Drones and AI to Remove Trash from Oceans and Reveals Exact Location for Capturing Waste Before It Reaches the Sea",
+  "topics": [
+   "River and ocean plastic",
+   "Physical AI",
+   "Drones",
+   "Giryes fit"
+  ],
+  "url": "https://en.clickpetroleoegas.com.br/To-remove-trash-from-the-oceans--technology-tracks-each-piece-of-plastic-down-the-river-with-drones-and-AI--revealing-the-exact-point-where-to-capture-the-debris-before-it-reaches-the-sea.-mhbb01/"
+ },
+ {
+  "id": "snakebite-apps-scoping-review",
+  "added": "2026-11-26",
+  "authors": "Hosemann, Gries, … Kreuels (Bernhard Nocht Institute, Hue University)",
+  "date": "2026-06-02",
+  "feasibility": 3,
+  "fit": "A clear engineering gap: existing image-recognition tools are good enough, but nobody has built a reliable, tested snake identifier for clinics. A year-long project: fine-tune an open image model on public snake photo collections, build an offline phone app focused on the dangerous species of one region, and test it honestly on blurry, partial, real-world photos, the way the review did.",
+  "future": [
+   "Clear quality and transparency standards for health apps",
+   "Design apps together with rural users and clinics",
+   "A shared registry of tropical-disease apps"
+  ],
+  "futureFrom": "paper",
+  "kind": "Review",
+  "needs": "Public snake photo datasets (e.g. citizen-science image collections), an open image model, a phone; a herpetologist contact for checking would help.",
+  "source": "JMIR mHealth and uHealth 14:e83744",
+  "summary": "Snakebites poison about 2.7 million people a year and kill somewhere between 81,000 and 138,000, mostly poor farmers far from hospitals, and doctors often can't tell which snake bit someone, so they can't pick the right antivenom. This team surveyed every snakebite app and website they could find in 13 languages: 52 in total. About 4 in 5 apps offered snake identification, but only 3 of 20 first-aid apps covered all the recommended steps. When they tested three AI snake-recognition apps on photos of 12 of the most dangerous species, one app gave no answer for any of the 24 photos.",
+  "techniques": [
+   "Systematic app-store and web search",
+   "Checking apps against medical guidelines",
+   "Testing AI snake-ID apps on known photos"
+  ],
+  "terms": [
+   {
+    "meaning": "Being poisoned by venom from a bite or sting.",
+    "term": "Envenoming"
+   },
+   {
+    "meaning": "The medicine for a snakebite; it works best when matched to the type of snake.",
+    "term": "Antivenom"
+   },
+   {
+    "meaning": "A study that maps everything that exists on a topic rather than testing one tool.",
+    "term": "Scoping review"
+   }
+  ],
+  "theme": "impact",
+  "title": "Digital Health Apps and Web-Based Platforms to Support the Prevention and Management of Snakebite Envenoming: Scoping Review",
+  "topics": [
+   "Snakebite",
+   "Image recognition",
+   "Rural health",
+   "Phone apps"
+  ],
+  "url": "https://mhealth.jmir.org/2026/1/e83744"
+ },
+ {
+  "id": "wifi-vital-signs-older-people",
+  "added": "2026-11-26",
+  "authors": "Alzaabi, Saied, Arslan (Edinburgh)",
+  "date": "2025-10-22",
+  "feasibility": 3,
+  "fit": "Communication signals used as a sensor, exactly like her rain-from-cellular-links work, but for people. A year-long project: use public Wi-Fi breathing datasets (or two cheap boards at home), build a pipeline with standard filters, and make a carer dashboard that flags unusual nights; test against a smartwatch in a few homes.",
+  "future": [
+   "Larger trials with more volunteers",
+   "Better heart-rate accuracy",
+   "Directional or multi-antenna setups"
+  ],
+  "futureFrom": "paper",
+  "kind": "Paper",
+  "needs": "Two ESP32 boards (a few dollars) or public Wi-Fi breathing datasets, plus a smartwatch for reference; ethics approval for any home tests.",
+  "source": "IEEE Journal of Translational Engineering in Health and Medicine 13:480–492",
+  "summary": "Many older people live alone or in care, and carers want to know if their breathing or heart rate changes, but wearables get forgotten or refused. This Edinburgh team used two cheap Wi-Fi boards in volunteers' own homes: tiny changes in the Wi-Fi signal as the chest moves reveal breathing. With standard filtering steps, breathing rate came out within about 2 breaths per minute of a chest belt. Heart rate was much less accurate, and the trial was small, which the authors say plainly.",
+  "techniques": [
+   "Two cheap Wi-Fi boards (ESP32) sending packets",
+   "Wavelet denoising",
+   "Principal component analysis (PCA)",
+   "Picking the most regular component (sample entropy)"
+  ],
+  "terms": [
+   {
+    "meaning": "Detailed numbers a Wi-Fi chip reports on how the signal changed on its way, which shift slightly when people move.",
+    "term": "Channel state information (CSI)"
+   },
+   {
+    "meaning": "A way to remove noise by splitting a signal into pieces at different time scales and keeping the strong ones.",
+    "term": "Wavelet denoising"
+   },
+   {
+    "meaning": "A method that finds the few main patterns hiding inside many correlated signals.",
+    "term": "PCA"
+   }
+  ],
+  "theme": "wireless",
+  "title": "Design and Evaluation of Volunteer User Trials of Unobtrusive Vital Signs Monitoring for Older People in Care Using Wi-Fi CSI Sensing",
+  "topics": [
+   "Elderly people living alone",
+   "Wi-Fi as a sensor",
+   "Breathing monitoring",
+   "Home care"
+  ],
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12599888/"
+ },
+ {
+  "id": "adversarial-fashion-surveillance",
+  "added": "2026-11-19",
+  "authors": "Rina Diane Caballar",
+  "date": "2026-09-14",
+  "feasibility": 3,
+  "fit": "This flips her deepfake and AI-image interest around: instead of detecting fakes, measure how robust real camera systems are. A year-long project could build an open 'privacy audit' tool that takes a printed pattern, films it in different poses and lighting, and reports how much each free detector is fooled, or the defensive version that helps camera makers harden their models.",
+  "future": [
+   "Fair benchmarks across poses, lighting and fabric movement",
+   "Defenses that make detectors robust to such patterns",
+   "Study privacy risks from combining many weak clues"
+  ],
+  "futureFrom": "inferred",
+  "kind": "News",
+  "needs": "Free detectors, a printer, a phone camera and a GPU; no special hardware.",
+  "source": "IEEE Spectrum (Nov 2026 issue)",
+  "summary": "AI cameras in streets and shops can now recognize faces and track people without their consent, raising worries about how the footage is stored and misused. In response, designers and hackers make clothing with printed patterns meant to confuse these systems. One security expert used an automatic trial-and-error program to evolve patterns and tested them against 11 public detectors that find faces, recognize faces or find people; some patterns lowered the detector's confidence until it saw nothing. Experts warn the trick is fragile: angle, light and fabric folds weaken it, it usually fools only the model it was tuned for, and people can still be recognized by how they walk.",
+  "techniques": [
+   "Trial-and-error pattern search (fuzzing)",
+   "Learning patterns by reward (reinforcement learning)",
+   "Testing against many public detectors",
+   "Measuring confidence drop"
+  ],
+  "terms": [
+   {
+    "meaning": "An image specially designed to make a neural network give the wrong answer.",
+    "term": "Adversarial pattern"
+   },
+   {
+    "meaning": "A fast, popular network that finds people and objects in camera images.",
+    "term": "Object detector (YOLO)"
+   },
+   {
+    "meaning": "Throwing many random variations at a program to find inputs that break it.",
+    "term": "Fuzzing"
+   },
+   {
+    "meaning": "Identifying a person from the way they walk.",
+    "term": "Gait recognition"
+   }
+  ],
+  "theme": "vision",
+  "title": "Adversarial Fashion Confronts Surveillance Norms",
+  "topics": [
+   "Privacy and camera surveillance",
+   "Robust AI",
+   "Computer vision",
+   "Secure AI"
+  ],
+  "url": "https://spectrum.ieee.org/adversarial-fashion"
+ },
+ {
+  "id": "aletta-blood-draw-robot",
+  "added": "2026-11-19",
+  "authors": "Elie Dolgin",
+  "date": "2026-09-07",
+  "feasibility": 2,
+  "fit": "The hard part here is perception: reading near-infrared and ultrasound images to find a vein, which is image processing, not mechanics. A year-long project could build a vein-finding pipeline on public near-infrared vein image sets and ultrasound clips using existing segmentation networks, then test how accuracy changes with skin tone, the exact weak spot the article raises.",
+  "future": [
+   "Published evidence on darker skin tones",
+   "Check sample quality and lab results, not only success rate",
+   "US trial planned for next year"
+  ],
+  "futureFrom": "paper",
+  "kind": "News",
+  "needs": "Public near-infrared vein and ultrasound image sets and a GPU; no robot needed.",
+  "source": "IEEE Spectrum (Nov 2026 issue)",
+  "summary": "Blood tests drive most medical decisions, yet clinics are short of the staff who draw blood (about 1 in 4 leave each year in US surveys), and finding a vein is hard in elderly, obese or very sick patients. Dutch company Vitestro built Aletta, a robot that finds a vein with near-infrared light and ultrasound, uses blood-flow sensing to avoid arteries, and puts the needle in by itself. In a Dutch trial with more than 1,600 people it succeeded on the first try about 95 times out of 100, including people with hard-to-find veins. US regulators cleared it in August 2026; an open question is whether the infrared image works as well on darker skin.",
+  "techniques": [
+   "Vein mapping with near-infrared light",
+   "Depth and direction from ultrasound",
+   "Blood-flow sensing to avoid arteries",
+   "Motion tracking that stops the needle if the arm moves"
+  ],
+  "terms": [
+   {
+    "meaning": "Taking pictures with light just beyond red; veins show up dark because blood absorbs it.",
+    "term": "Near-infrared imaging"
+   },
+   {
+    "meaning": "Imaging with high-pitched sound echoes, which shows how deep a vein is and which way it runs.",
+    "term": "Ultrasound"
+   },
+   {
+    "meaning": "Measuring the frequency shift of echoes to see which way blood is flowing.",
+    "term": "Doppler"
+   },
+   {
+    "meaning": "A trained worker whose job is drawing blood.",
+    "term": "Phlebotomist"
+   }
+  ],
+  "theme": "robotics",
+  "title": "This Robot Will Draw Your Blood Now",
+  "topics": [
+   "Blood tests and health staff shortages",
+   "Physical AI",
+   "Medical robotics",
+   "Medical imaging"
+  ],
+  "url": "https://spectrum.ieee.org/blood-draw-robot-vitestro-aletta"
+ },
+ {
+  "id": "cropvue-camera-pest-traps",
+  "added": "2026-11-19",
+  "authors": "Lilian Schaer",
+  "date": "2026-10-25",
+  "feasibility": 3,
+  "fit": "Counting and naming small objects in photos is squarely her image-processing skill set. A year-long project could build a trap-photo pipeline from an off-the-shelf detector, train it on public insect photo collections plus photos from a farm partner, and turn daily counts into a simple 'spray now or wait' alert, tested against manual counts.",
+  "future": [
+   "Tell sterile moths from wild ones reliably",
+   "Forecast outbreaks from counts plus weather",
+   "Extend to field crops such as canola, corn and wheat"
+  ],
+  "futureFrom": "paper",
+  "kind": "News",
+  "needs": "Public insect trap photo sets and a pretrained detector; a farm partner or a cheap camera over a trap for real photos.",
+  "source": "Farmtario",
+  "summary": "Insect pests ruin fruit and push farmers to spray more, and today someone must drive out every week or so to count bugs stuck on sticky traps by hand. One program in Canada's Okanagan Valley checks about 3,000 traps this way. CropVue, a small British Columbia company, puts a camera on each trap: it photographs every insect as it lands, an image-recognition model names the pest, and growers see daily counts on their phone. It is being field-tested with about 40 traps, and the team is now teaching it to tell sterile moths released by the program from wild ones, a tricky look-alike problem.",
+  "techniques": [
+   "Camera photos of each trapped insect",
+   "Image recognition of pest species",
+   "Daily counts on a phone dashboard",
+   "Combining pest counts with weather for forecasting"
+  ],
+  "terms": [
+   {
+    "meaning": "A glued card hung in a field that catches flying insects so they can be counted.",
+    "term": "Sticky trap"
+   },
+   {
+    "meaning": "Releasing lab-raised insects that cannot breed, so the wild pest population shrinks.",
+    "term": "Sterile insect release"
+   },
+   {
+    "meaning": "A model that finds and labels each object in an image, such as each insect on a trap.",
+    "term": "Object detection"
+   }
+  ],
+  "theme": "vision",
+  "title": "Smart traps give growers a daily view of pest pressure",
+  "topics": [
+   "Crop pests",
+   "Agriculture",
+   "Image recognition",
+   "Deployment lessons"
+  ],
+  "url": "https://farmtario.com/crops/smart-traps-give-growers-a-daily-view-of-pest-pressure/"
+ },
+ {
+  "id": "grace-groundwater-depletion-map",
+  "added": "2026-11-19",
+  "authors": "O'Neill, Rodell, Loomis",
+  "date": "2026-10",
+  "feasibility": 2,
+  "fit": "Underneath, this is image restoration: turning a blurry, noisy map into a sharper one, which matches Prof. Giryes's group's strengths. A year-long project could take the free GRACE maps and well-records or rainfall data, try a standard super-resolution or deblurring network, and build an open map tool that shows a region's water trend, checked against wells where they exist.",
+  "future": [
+   "Add back year-to-year changes, not only long-term trends",
+   "Check against more ground wells",
+   "Separate effects of rain and irrigation more cleanly"
+  ],
+  "futureFrom": "paper",
+  "kind": "Paper",
+  "needs": "Free GRACE/GRACE-FO maps, the paper's published trend map and public rainfall and well data; a normal GPU.",
+  "source": "PNAS (NASA Goddard)",
+  "summary": "Many farming regions are pumping groundwater faster than rain refills it, from northern India to the Middle East and the western US, but nobody can see underground water directly. NASA's twin GRACE satellites feel it instead: more water means slightly stronger gravity, which changes the distance between the two satellites. Those maps are blurry (each pixel is hundreds of kilometers wide), so this team traded time detail for sharper space detail, giving a 5 to 10 times finer map of 23 years of change. They found 40 regions where people, mainly through irrigation, drive the changes, and losses there are on average about a third larger than earlier estimates.",
+  "techniques": [
+   "Weighing water from orbit with gravity",
+   "Trading time detail for space detail",
+   "Smoothing rules for a sharper map (regularized regression)",
+   "Statistics linking changes to irrigation and land use"
+  ],
+  "terms": [
+   {
+    "meaning": "Measuring tiny changes in Earth's gravity from orbit to weigh how much water is in a region.",
+    "term": "Satellite gravimetry"
+   },
+   {
+    "meaning": "A pair of NASA satellites that fly one behind the other and track the gap between them to sense gravity.",
+    "term": "GRACE"
+   },
+   {
+    "meaning": "Adding a 'keep it smooth and sensible' rule when solving a problem with too little data.",
+    "term": "Regularization"
+   },
+   {
+    "meaning": "Pumping water out of the ground faster than nature puts it back.",
+    "term": "Groundwater depletion"
+   }
+  ],
+  "theme": "impact",
+  "title": "Spatially refined satellite gravimetry captures human signatures in global terrestrial water storage trends",
+  "topics": [
+   "Water scarcity and groundwater",
+   "Satellite data",
+   "Image restoration",
+   "Giryes fit"
+  ],
+  "url": "https://ntrs.nasa.gov/citations/20260008519"
+ },
+ {
+  "id": "hyperspectral-fake-medicines",
+  "added": "2026-11-19",
+  "authors": "BharatRohan",
+  "date": "2026-11-12",
+  "feasibility": 2,
+  "fit": "It is a signals-and-images problem at heart: each pixel is a spectrum, and the task is to classify spectra. A year-long project could build a 'real vs fake pill' classifier on public hyperspectral data using standard tools (dimensionality reduction plus a small network), then test it on recordings from a partner lab, with a clear report of when it fails.",
+  "future": [
+   "Independent validation with regulators",
+   "Handle coatings that change the measured spectrum",
+   "Estimate how much active ingredient is missing, not just yes/no"
+  ],
+  "futureFrom": "paper",
+  "kind": "News",
+  "needs": "Public hyperspectral image sets or recordings from a lab partner that owns such a camera; no camera building.",
+  "source": "PR Newswire (BharatRohan)",
+  "summary": "Fake or watered-down medicines harm patients in many poorer countries, and checking a pill properly needs a lab and destroys the sample. An Indian company that already uses special cameras to spot crop problems from drones tried the same camera on tablets. The camera sees many colors beyond what the eye can, and each ingredient leaves its own color fingerprint. In early in-house tests it told real painkiller tablets from ones mixed with 30% chalk, talc or corn starch, pixel by pixel, without damaging them; the company stresses these results are not yet checked by anyone outside.",
+  "techniques": [
+   "Hyperspectral imaging in visible and near-infrared light",
+   "Pixel-by-pixel spectrum classification",
+   "Non-destructive testing",
+   "Estimating how much filler was added"
+  ],
+  "terms": [
+   {
+    "meaning": "A camera that records dozens or hundreds of narrow color bands per pixel instead of just red, green and blue.",
+    "term": "Hyperspectral camera"
+   },
+   {
+    "meaning": "The pattern of how strongly a material reflects each color, which differs between substances.",
+    "term": "Spectral fingerprint"
+   },
+   {
+    "meaning": "A cheap filler, such as chalk, secretly mixed into a product.",
+    "term": "Adulterant"
+   }
+  ],
+  "theme": "impact",
+  "title": "Light Could Help Identify Counterfeit Medicines, BharatRohan's Latest Technology Milestone Suggests",
+  "topics": [
+   "Fake medicines",
+   "Hyperspectral imaging",
+   "Global health",
+   "Spectral classification"
+  ],
+  "url": "https://www.prnewswire.com/in/news-releases/light-could-help-identify-counterfeit-medicines-bharatrohans-latest-technology-milestone-suggests-302938021.html"
+ },
+ {
+  "id": "landslide-crackmeter-false-alarms",
+  "added": "2026-11-19",
+  "authors": "Ouyang, Li, Liu et al.",
+  "date": "2026-11-02",
+  "feasibility": 2,
+  "fit": "This is a classic signal-processing job on recorded time series, close to her rain-from-cellular-links work: two signals sampled at different rates, noise, and a yes/no decision. A year-long project could build an alarm filter from standard tools (filtering plus a small sequence network), test it on public landslide monitoring records, and end with a dashboard that shows which alarms it would have silenced and why.",
+  "future": [
+   "Test the model on slopes in other provinces and climates",
+   "Add soil moisture or other free signals as extra inputs",
+   "Explain to operators why each alarm was kept or dropped"
+  ],
+  "futureFrom": "inferred",
+  "kind": "Paper",
+  "needs": "Recorded crack and rainfall time series (from this paper's authors or a public landslide monitoring set) and a normal GPU; no hardware.",
+  "source": "Natural Hazards and Earth System Sciences 26(11)",
+  "summary": "Small rain-soaked slopes above roads and villages collapse every rainy season in hilly regions such as southern China, and the alarm systems watching them cry wolf far too often. Most use a simple rule: if a crack in the ground widens past a set limit, sound the alarm. Noise and harmless jitters trip that rule, so people start ignoring it. This team took real crack-width and rainfall records from many watched slopes in Fujian, had geologists label each past alarm as real or false, and trained a network that looks at rain first and ground movement after. It caught about 89 of every 100 real warnings, and about 90 of every 100 alarms it kept were real.",
+  "techniques": [
+   "Combining two signals sampled at different rates",
+   "Sequence network that reads rain before movement (Transformer)",
+   "Labeling past alarms with field checks",
+   "Classifying alarms as real or false"
+  ],
+  "terms": [
+   {
+    "meaning": "A gauge fixed across a crack in the ground that records how much the crack opens over time.",
+    "term": "Crackmeter"
+   },
+   {
+    "meaning": "A warning that goes off when nothing dangerous is actually happening.",
+    "term": "False alarm"
+   },
+   {
+    "meaning": "A type of neural network that decides which parts of a long sequence matter most for the answer.",
+    "term": "Transformer"
+   },
+   {
+    "meaning": "Signals recorded at different speeds, for example rain every hour and crack width every few minutes.",
+    "term": "Multi-rate data"
+   }
+  ],
+  "theme": "impact",
+  "title": "Reducing false alarms in crackmeter-based early warning of small-scale slope deformation using deep learning that fuses displacement and rainfall data",
+  "topics": [
+   "Landslides",
+   "Disaster warning",
+   "Time-series signals",
+   "Sensor fusion"
+  ],
+  "url": "https://nhess.copernicus.org/articles/26/5441/2026/"
+ },
+ {
+  "id": "rehab-camera-angle-home-monitoring",
+  "added": "2026-11-19",
+  "authors": "Jánošová, Lang, Budikova, Sedmidubsky",
+  "date": "2026-09-28",
+  "feasibility": 3,
+  "fit": "This is the practical, 'what actually works' kind of paper she asked for, and it uses only free tools (MediaPipe, YOLO) and phone video. A year-long project could build a home exercise coach for stroke survivors: semester 1 a pipeline that flags bad repetitions from one phone, semester 2 testing with volunteers or a rehab clinic and a simple app that tells the user where to place the phone.",
+  "future": [
+   "Test with real patients, not only healthy volunteers",
+   "Add more exercises, including ones for hands and balance",
+   "Give live feedback to the user during the exercise"
+  ],
+  "futureFrom": "inferred",
+  "kind": "Paper",
+  "needs": "Two or three phones, free pose-tracking tools and volunteers; a rehab clinic partner would make semester 2 stronger.",
+  "source": "arXiv 2609.35726",
+  "summary": "After a stroke, injury or surgery, people are sent home with exercises, but without a therapist watching they often do them wrong and recover slower. Phone-camera apps that check your form are a cheap answer, yet nobody knew where to put the camera. This team filmed 1,650 exercise repetitions, half done correctly and half with typical mistakes, from 29 angles using three iPhones, and ran free body-tracking tools on them. One well-placed ordinary camera beat the usual straight-on view by about 17%, often beat fancier 3D tracking, and adding a second phone helped by up to 13%.",
+  "techniques": [
+   "Free body-joint tracking (MediaPipe, YOLO)",
+   "Combining two phone views (triangulation)",
+   "Comparing 2D and 3D tracking",
+   "Scoring correct vs faulty repetitions"
+  ],
+  "terms": [
+   {
+    "meaning": "Software that finds a person's joints (shoulders, elbows, knees) in each video frame.",
+    "term": "Pose estimation"
+   },
+   {
+    "meaning": "A free Google toolkit that tracks body joints from an ordinary camera in real time.",
+    "term": "MediaPipe"
+   },
+   {
+    "meaning": "Combining two camera views of the same point to work out where it is in 3D.",
+    "term": "Triangulation"
+   },
+   {
+    "meaning": "How clearly a method can tell correct repetitions apart from faulty ones.",
+    "term": "Separability"
+   }
+  ],
+  "theme": "vision",
+  "title": "Impact of Patient Orientation in Single- and Multi-View Camera Environments for AI-based Rehabilitation Monitoring",
+  "topics": [
+   "Stroke and injury recovery at home",
+   "Rehabilitation",
+   "Video analysis",
+   "Pose tracking"
+  ],
+  "url": "https://arxiv.org/abs/2609.35726"
+ },
+ {
+  "id": "skin-disease-ai-generalization-gap",
+  "added": "2026-11-19",
+  "authors": "Kunwor, Poudel, Trinh, Arafat, Gaire",
+  "date": "2026-09-02",
+  "feasibility": 3,
+  "fit": "A very engineering-friendly finding: it says which existing model to start from and how little local data is needed. A year-long project could build a 'few-photos adaptation' tool for a clinic: take an open skin model, adapt it with a handful of local labeled photos, and measure how well it does on a held-out set, in the spirit of Prof. Giryes's group's work on reliable neural networks.",
+  "future": [
+   "Test on photos collected in clinics in low-income countries, not US proxies",
+   "Build a phone app that adapts to a new clinic with a few photos",
+   "Check which diseases still get confused after adaptation"
+  ],
+  "futureFrom": "paper",
+  "kind": "Paper",
+  "needs": "Public skin photo sets (HAM10000, DDI, SCIN), the authors' open code and one GPU.",
+  "source": "arXiv 2609.02111",
+  "summary": "Billions of people live where there is almost no skin doctor, and AI skin apps are pitched as the fix, but most were trained on photos of light skin and of skin cancer. This team asked why these apps fail in new places: is it the skin color, or the fact that people there have different diseases (rashes, infections) than the training photos? Using three public photo collections and four ready-made image models, they found the change in diseases hurts far more than skin color. The good news: showing a strong pretrained model only about ten labeled photos per disease recovers most of the lost accuracy.",
+  "techniques": [
+   "Reusing pretrained image models as feature extractors",
+   "Few-shot adaptation with about ten photos per class",
+   "Comparing results across skin tones",
+   "Open code on GitHub"
+  ],
+  "terms": [
+   {
+    "meaning": "How much worse a model does on new, different data than on the data it was trained on.",
+    "term": "Generalization gap"
+   },
+   {
+    "meaning": "A large network pretrained on huge amounts of data that can be reused for many tasks.",
+    "term": "Foundation model"
+   },
+   {
+    "meaning": "Teaching a model a new category from only a handful of examples.",
+    "term": "Few-shot learning"
+   },
+   {
+    "meaning": "A six-step scale doctors use to describe skin color from very light to very dark.",
+    "term": "Skin-tone scale (Fitzpatrick)"
+   }
+  ],
+  "theme": "imaging",
+  "title": "Disease Burden over Skin Tone: Decomposing the Dermatology-AI Generalization Gap",
+  "topics": [
+   "Skin disease in low-resource settings",
+   "Medical imaging",
+   "Giryes fit",
+   "Reliable AI"
+  ],
+  "url": "https://arxiv.org/abs/2609.02111"
+ },
+ {
+  "id": "tract-drone-hidden-motion",
+  "added": "2026-11-19",
+  "authors": "Bimber, Amala Arokia Nathan, Youssef et al.",
+  "date": "2026-10-07",
+  "feasibility": 2,
+  "fit": "This is pure video processing (motion detection, background motion, stabilization) of the kind she loves, on a drone, and she starred drone search and rescue. A year-long project could rebuild the pipeline from open tools on recorded drone videos (wildlife or search and rescue datasets), measure how often hidden targets are found and missed, and end with a demo that runs on recorded flights, no drone build needed.",
+  "future": [
+   "Combine with thermal cameras for night patrols",
+   "Use for search and rescue under tree cover",
+   "Tell animals from people automatically"
+  ],
+  "futureFrom": "inferred",
+  "kind": "Paper",
+  "needs": "Recorded drone videos from public wildlife or search-and-rescue datasets and one GPU; a borrowed consumer drone is optional.",
+  "source": "arXiv 2610.09417",
+  "summary": "Rangers and rescue teams use drones to look for animals, poachers or lost people, but in a forest the target is tiny, camouflaged and hidden among leaves that wave in the wind. This team copied how hawks hunt: hover, hold the gaze steady, and wait for a small movement. Their software for ordinary consumer drones keeps the strongest change seen at each pixel over a short time window, learns by itself to separate real movement from wind and drone drift, and then automatically zooms the camera in to check each possible target. Field tests in dense forest suggest it can turn wide-area patrols into precise, automatic spotting.",
+  "techniques": [
+   "Highlighting tiny movements over a time window",
+   "Separating target motion from wind and drift",
+   "Predicting motion to make up for camera lag",
+   "Automatic zoom to confirm targets"
+  ],
+  "terms": [
+   {
+    "meaning": "Keeping, for each pixel, the biggest change seen over the last few frames, so faint movements stand out.",
+    "term": "Temporal max pooling"
+   },
+   {
+    "meaning": "A model that learns from the data itself without people labeling examples by hand.",
+    "term": "Self-supervised"
+   },
+   {
+    "meaning": "A motorized camera mount that keeps the camera steady and can point and zoom it.",
+    "term": "Gimbal"
+   }
+  ],
+  "theme": "robotics",
+  "title": "trACT: temporal revelation Airborne Camera Trap",
+  "topics": [
+   "Wildlife protection and poaching",
+   "Physical AI",
+   "Drones",
+   "Motion detection",
+   "Giryes fit"
+  ],
+  "url": "https://arxiv.org/abs/2610.09417"
+ },
+ {
+  "id": "be-my-ai-blind-users-study",
+  "added": "2026-11-12",
+  "authors": "Farnaz Zamiri Zeraati, Yuehan Qiao, Yang Trista Cao, Hal Daumé III, Hernisa Kacorri (UMD)",
+  "date": "2026-10-20",
+  "feasibility": 2,
+  "fit": "A real deployment study that says exactly what to fix, which is gold for an engineering project. A year-long project could wrap an open vision-language model with a 'answer first, short' layer and a camera-aiming helper, then test it with blind volunteers (with an accessibility partner) against the plain model on real daily tasks.",
+  "future": [
+   "Let users control answer length and detail",
+   "Answer the question first, describe later",
+   "Adapt to each user's goals"
+  ],
+  "futureFrom": "paper",
+  "kind": "News",
+  "needs": "An open vision-language model, a phone, public blind-user photo sets (e.g. VizWiz), and an accessibility partner plus ethics approval for user tests.",
+  "source": "University of Maryland College of Information · ACM HCI conference paper",
+  "summary": "Blind people now use AI apps that describe photos of their surroundings, but the answers do not always fit what they actually need. Maryland researchers gave 11 blind people the popular Be My AI app for 10 days of daily life and studied 418 conversations. People asked short questions of 10–20 words, yet got answers more than 10 times longer, and the app always began with a full photo description instead of answering the question; more than half called this a serious problem. Users invented workarounds like stating their goal first, which the team says the technology should handle for them.",
+  "techniques": [
+   "Ten-day real-life diary study",
+   "Analysis of 418 conversations",
+   "Comparing question length to answer length",
+   "Studying user workarounds"
+  ],
+  "terms": [
+   {
+    "meaning": "An AI that looks at an image and answers questions about it in words.",
+    "term": "Vision-language model"
+   },
+   {
+    "meaning": "Answering a typed or spoken question about a photo.",
+    "term": "Visual question answering"
+   },
+   {
+    "meaning": "Testing a tool in people's real daily lives instead of a lab.",
+    "term": "Field study"
+   }
+  ],
+  "theme": "hci",
+  "title": "App's AI \"Eyes\" for Blind Users Fall Short, UMD Researchers Find",
+  "topics": [
+   "Daily life with blindness",
+   "Accessibility",
+   "Deployment lessons",
+   "Vision-language AI"
+  ],
+  "url": "https://info.umd.edu/news/apps-ai-eyes-for-blind-users-fall-short-umd-researchers-find"
+ },
+ {
+  "id": "buzz-powerai-power-line-inspection",
+  "added": "2026-11-12",
+  "authors": "Commercial UAV News staff; Buzz Solutions",
+  "date": "2026-10-07",
+  "feasibility": 3,
+  "fit": "This is physical AI where the hard part is the eyes: spotting small faults in thousands of aerial photos. A year-long project could fine-tune an open object detector on public power-line photo sets, add a fault-ranking step and a simple map, and test it on held-out inspection photos, with no drone needed.",
+  "future": [
+   "Combine inspection photos with outage and smart-meter data to predict failures",
+   "Near real-time analysis from autonomous drone docks"
+  ],
+  "futureFrom": "paper",
+  "kind": "News",
+  "needs": "Public power-line inspection image sets (e.g. insulator defect datasets) and a GPU; no drone or hardware needed.",
+  "source": "Commercial UAV News",
+  "summary": "Worn insulators and broken parts on power lines cause blackouts and can spark wildfires, yet utilities now collect so many drone and helicopter photos that people cannot look at them all. Buzz Solutions built PowerAI, which first finds each piece of equipment in the photos, then flags specific faults, and turns the results into a ranked list of repairs. A batch of about 10,000 photos takes about an hour and leaves around 50 for a person to check; people's corrections tune the system over time. It is in paid use with the New York Power Authority, and Dominion Energy is testing it with self-flying drone docks.",
+  "techniques": [
+   "Two-stage detection: find parts, then find faults",
+   "Heat-camera checks for overheating parts",
+   "Ranking repairs by urgency",
+   "Human review of low-confidence results"
+  ],
+  "terms": [
+   {
+    "meaning": "AI that senses and acts in the real world, here drones that inspect power lines.",
+    "term": "Physical AI"
+   },
+   {
+    "meaning": "The glass or ceramic part that holds a live wire away from the pole.",
+    "term": "Insulator"
+   },
+   {
+    "meaning": "Finding and boxing each object of interest in a photo.",
+    "term": "Object detection"
+   },
+   {
+    "meaning": "People review the least certain results, and their answers improve the system.",
+    "term": "Human in the loop"
+   }
+  ],
+  "theme": "robotics",
+  "title": "Buzz Solutions' PowerAI Turns Utility Inspection Imagery Into Prioritized Work Orders",
+  "topics": [
+   "Power line wildfire risk",
+   "Physical AI",
+   "Drones",
+   "Infrastructure upkeep"
+  ],
+  "url": "https://www.commercialuavnews.com/buzz-solutions-powerai-utility-inspection-software"
+ },
+ {
+  "id": "curee-reef-robot-sound-vision",
+  "added": "2026-11-12",
+  "authors": "Seth McCammon, Yogesh Girdhar et al. (Woods Hole Oceanographic Institution)",
+  "date": "2026-05-13",
+  "feasibility": 2,
+  "fit": "Physical AI on the sensing side: audio to point the way, video to confirm, both your strengths. A year-long project could use recorded reef audio and video (open datasets) to build the 'listen, then look' pipeline in simulation: a sound-direction estimator plus a fish detector that together rank where a robot should go, tested on held-out dive recordings.",
+  "future": [
+   "Longer surveys over whole reefs",
+   "Tracking reef health over seasons",
+   "Sharing maps with reef managers"
+  ],
+  "futureFrom": "inferred",
+  "kind": "Paper",
+  "needs": "Open reef audio and underwater video datasets and a GPU; everything can run on recordings or in simulation, no robot needed.",
+  "source": "Science Robotics · WHOI news",
+  "summary": "Coral reefs are dying fast, and protecting them means knowing where the richest patches of life are, but diver surveys are costly, risky and cover little ground. Woods Hole's small robot CUREE listens with underwater microphones to find busy spots tens of metres away, then swims over and confirms them with its cameras. In field trials in the U.S. Virgin Islands it repeatedly found a hotspot around one big coral where fish were about 25 times denser than elsewhere, and it could follow sounds up to 80 metres away. It shows sound and video working together to guide a robot.",
+  "techniques": [
+   "Listening for animal sounds to find activity",
+   "Camera fish surveys",
+   "Sound-guided homing",
+   "Tracking a target animal"
+  ],
+  "terms": [
+   {
+    "meaning": "AI that senses and acts in the real world, here an underwater robot.",
+    "term": "Physical AI"
+   },
+   {
+    "meaning": "A small area with much more life than its surroundings.",
+    "term": "Hotspot"
+   },
+   {
+    "meaning": "An underwater microphone.",
+    "term": "Hydrophone"
+   },
+   {
+    "meaning": "Combining two kinds of data, here sound and video, to decide better than either alone.",
+    "term": "Sensor fusion"
+   }
+  ],
+  "theme": "robotics",
+  "title": "Autonomous underwater robot discovers hidden coral reef \"hotspots\"",
+  "topics": [
+   "Coral reef loss",
+   "Physical AI",
+   "Underwater robots",
+   "Audio-visual AI"
+  ],
+  "url": "https://www.whoi.edu/press-room/news-release/curee-hotspots/"
+ },
+ {
+  "id": "das-fiber-bowhead-whales",
+  "added": "2026-11-12",
+  "authors": "Léa Bouffaut (Cornell Center for Conservation Bioacoustics)",
+  "date": "2026-11-10",
+  "feasibility": 2,
+  "fit": "Telecom infrastructure used as a sensor, just like your rain-from-cell-links work, and the data is a big audio-like signal begging for signal processing. A year-long project could take public fiber-sensing recordings, build a whale-call detector from existing audio tools (spectrograms plus a small network), and check it against labeled hydrophone recordings.",
+  "future": [
+   "Population estimates from cable data",
+   "Migration timing and Arctic change",
+   "Covering all baleen whale species"
+  ],
+  "futureFrom": "paper",
+  "kind": "Review",
+  "needs": "Public fiber-sensing whale datasets (several are open from earlier studies) and a GPU; no cable access or hardware needed.",
+  "source": "Methods in Ecology and Evolution · ECO Magazine",
+  "summary": "Many large whale populations are shrinking, and tracking them with ships and underwater microphones is costly and covers little sea. Cornell researcher Léa Bouffaut turned an existing internet cable off Alaska into thousands of underwater microphones by sending laser pulses through the fiber and reading tiny changes caused by sound. In spring 2026 the cable picked up bowhead whale calls for the first time; these calls are quieter and higher-pitched than the blue and fin whale calls caught before. Her review argues this can help count whales and follow migration, alongside regular microphones.",
+  "techniques": [
+   "Laser-pulse fiber sensing",
+   "Spectrogram-based call detection",
+   "Comparison with hydrophone recordings",
+   "Long-range ocean listening"
+  ],
+  "terms": [
+   {
+    "meaning": "Shining laser pulses down a fiber cable to turn every few metres of it into a vibration sensor.",
+    "term": "Distributed acoustic sensing (DAS)"
+   },
+   {
+    "meaning": "Large filter-feeding whales such as blue, fin and bowhead whales.",
+    "term": "Baleen whales"
+   },
+   {
+    "meaning": "An underwater microphone.",
+    "term": "Hydrophone"
+   },
+   {
+    "meaning": "A picture of how a sound's pitch content changes over time.",
+    "term": "Spectrogram"
+   }
+  ],
+  "theme": "wireless",
+  "title": "Cornell Researcher Uses Fiber-Optic Cables to Monitor Baleen Whales",
+  "topics": [
+   "Whale protection",
+   "Fiber cables as sensors",
+   "Ocean wildlife",
+   "Bioacoustics"
+  ],
+  "url": "https://ecomagazine.com/news/research/cornell-researcher-uses-fiber-optic-cables-to-monitor-baleen-whales"
+ },
+ {
+  "id": "dhaka-acoustic-mosquito-trap",
+  "added": "2026-11-12",
+  "authors": "Syed Mahmud Ullah, Khandakar Ashfaqul Mueed, Md Ahsan Habib et al. (University of Dhaka)",
+  "date": "2026-10-08",
+  "feasibility": 3,
+  "fit": "This is your kind of project: a known sound signal plus off-the-shelf image recognition, used to fight a disease. A year-long version could skip the hardware: train a mosquito-photo classifier on public image sets, add a counting step and build the hotspot dashboard, then test it on real sticky-sheet photos from a mosquito-control partner.",
+  "future": [
+   "Install 10–15 traps in Dhaka homes in mid-2027 to map dengue hotspots",
+   "Solar power and long-range radio links",
+   "Make the trap tougher against sun and rain"
+  ],
+  "futureFrom": "paper",
+  "kind": "Paper",
+  "needs": "Public mosquito photo datasets and a GPU; real sticky-sheet photos from a mosquito-control or health partner would make the test realistic. No trap building needed.",
+  "source": "IEEE Transactions on Instrumentation and Measurement · The Business Standard (Bangladesh)",
+  "summary": "Dengue, spread by Aedes mosquitoes, kills hundreds of people in Bangladesh in bad years, and cities still count mosquitoes by hand under a microscope, which is slow and needs rare experts. Electrical engineers and zoologists at the University of Dhaka built a cheap trap that plays the hum of a female mosquito's wings to lure males onto a sticky sheet. A small camera photographs the catch, and an image-recognition model in the cloud names the species, counts them and shows the result on a live web map. The sound lure caught about five times more Aedes than the same trap without sound, and a 3-day campus test kept working through rain and city noise; the trap costs about half of standard traps.",
+  "techniques": [
+   "Playing a mosquito wingbeat tone as a lure",
+   "Camera photos of the sticky sheet",
+   "Image-recognition network to name and count species (CNN)",
+   "Live web map of counts"
+  ],
+  "terms": [
+   {
+    "meaning": "The mosquito type that spreads dengue, Zika and chikungunya.",
+    "term": "Aedes"
+   },
+   {
+    "meaning": "The buzz a mosquito's wings make; each species and sex has its own pitch, here about 350–500 Hz.",
+    "term": "Wingbeat sound"
+   },
+   {
+    "meaning": "Internet of Things: small connected devices that send their readings to a server.",
+    "term": "IoT"
+   },
+   {
+    "meaning": "A web page that shows the latest counts from every trap on a map.",
+    "term": "Cloud dashboard"
+   }
+  ],
+  "theme": "vision",
+  "title": "MAST-CloudNet: IoT-Enabled Acoustic Trap With Real-Time AI Surveillance of Aedes",
+  "topics": [
+   "Dengue and mosquito-borne disease",
+   "Image recognition",
+   "Global health",
+   "Low-cost tools"
+  ],
+  "url": "https://www.tbsnews.net/bangladesh/education/dhaka-university-researchers-develop-ai-powered-mosquito-trap-detect-dengue"
+ },
+ {
+  "id": "lynxight-pool-drowning-detection",
+  "added": "2026-11-12",
+  "authors": "Lynxight",
+  "date": "2026-10-19",
+  "feasibility": 2,
+  "fit": "This is motion and tracking in video, close to your Video Processing course. A year-long project could combine an open person detector and tracker with a motion-pattern classifier for distress, built and tested on public swimming videos and staged recordings, and measure the trade-off between catching every case and false alarms.",
+  "future": [
+   "Independent testing of detection claims",
+   "Handling heavy crowds, splash and glare",
+   "Use at beaches and open water"
+  ],
+  "futureFrom": "inferred",
+  "kind": "News",
+  "needs": "Public swimming and drowning video sets (small), staged recordings with volunteers, and a GPU; a pool partner and ethics approval for real footage.",
+  "source": "Lynxight (company write-up, updated Oct 2026)",
+  "summary": "Drowning is quiet and fast, and even good lifeguards can miss a swimmer in trouble in a busy pool. Lynxight, a startup, uses ordinary overhead security cameras to follow every swimmer, spot early signs of distress at the surface, and send the lifeguard's smartwatch an alert with a photo and the exact spot. It now runs in more than 50 UK pools of one big operator and in 16 countries, with two to three alerts per pool per day. The write-up is frank about what breaks: splashing, swimmers hiding each other, glare and reflections, and horseplay that looks like drowning.",
+  "techniques": [
+   "Person detection and tracking in overhead video",
+   "Behavior classification from motion",
+   "Multi-camera coverage of every spot",
+   "Smartwatch alerts"
+  ],
+  "terms": [
+   {
+    "meaning": "Following each person through a video and keeping their identity.",
+    "term": "Multi-object tracking"
+   },
+   {
+    "meaning": "When one object hides another from the camera.",
+    "term": "Occlusion"
+   },
+   {
+    "meaning": "The system only warns; a person still decides and acts.",
+    "term": "Decision support"
+   }
+  ],
+  "theme": "vision",
+  "title": "How does AI drowning detection cope with crowded water?",
+  "topics": [
+   "Drowning",
+   "Video analytics",
+   "Public safety",
+   "Deployment lessons"
+  ],
+  "url": "https://www.lynxight.com/content/how-does-ai-drowning-detection-cope-with-crowded-water"
+ },
+ {
+  "id": "mapl-emit-methane-plumes",
+  "added": "2026-11-12",
+  "authors": "Google Research with NASA EMIT data",
+  "date": "2026-09-01",
+  "feasibility": 3,
+  "fit": "Open model, open code, open data: you would apply it, not reinvent it. A year-long project could run MAPL-EMIT over one region (for example Israel's landfills or the Middle East), add a filter that cuts false alarms using weather and land maps, and build a monthly leak report checked against known sites and official records.",
+  "future": [
+   "Cut false alarms over complex terrain",
+   "Independent benchmarking",
+   "Regular monitoring reports for regulators"
+  ],
+  "futureFrom": "paper",
+  "kind": "News",
+  "needs": "Free NASA EMIT data, the open MAPL-EMIT model (Kaggle) and code (GitHub), and a GPU or cloud credits. Giryes fit: computational imaging and segmentation.",
+  "source": "Google Research · DataNorth AI",
+  "summary": "Methane leaks from landfills, oil and gas sites trap far more heat than carbon dioxide in the short term, and fixing big leaks is one of the fastest ways to slow warming, but finding them across the whole planet is hard. Google released MAPL-EMIT, an open AI tool that reads NASA space-station images taken in hundreds of colors and draws methane plumes and their likely source. It was trained on 3.6 million fake plumes added to real images, and it found about half again as many believable plumes as the older process, including 24 of the 25 biggest-emitting landfills. The model, code and a global plume database are free, but false alarms over rugged land remain a problem.",
+  "techniques": [
+   "Vision transformer on hyperspectral images",
+   "Training on simulated plumes inside real scenes",
+   "Plume outlining and source finding",
+   "Global open plume database"
+  ],
+  "terms": [
+   {
+    "meaning": "A gas from landfills, livestock and gas wells that warms the planet strongly over a few decades.",
+    "term": "Methane"
+   },
+   {
+    "meaning": "A picture with hundreds of color bands instead of three, so gases leave a fingerprint.",
+    "term": "Hyperspectral image"
+   },
+   {
+    "meaning": "The cloud of gas spreading downwind from a leak.",
+    "term": "Plume"
+   },
+   {
+    "meaning": "Fake but realistic examples added to real images to teach the model.",
+    "term": "Synthetic training data"
+   }
+  ],
+  "theme": "impact",
+  "title": "Google releases MAPL-EMIT for methane detection",
+  "topics": [
+   "Methane leaks and climate",
+   "Satellite images",
+   "Open tools",
+   "Giryes fit"
+  ],
+  "url": "https://datanorth.ai/news/google-releases-mapl-emit"
+ },
+ {
+  "id": "smart-compost-bin-food-waste",
+  "added": "2026-11-12",
+  "authors": "Aidan Beery, Patrick J. Donnelly (Oregon State University)",
+  "date": "2026-10-03",
+  "feasibility": 3,
+  "fit": "A good engineering lesson: off-the-shelf models fail when the real data looks different, and you fix that with data and adaptation, not a new theory. A year-long project could take an open segmentation model, adapt it to messy food-waste photos (public sets plus your own), estimate the weight of each item and build a simple waste-tracking app, then test it against a kitchen scale.",
+  "future": [
+   "Deploy 50 bins to build a large food-waste photo set",
+   "Improve recognition of mixed, mashed waste",
+   "Link photos to weight per item"
+  ],
+  "futureFrom": "paper",
+  "kind": "Paper",
+  "needs": "Public food and food-waste photo sets, a phone camera, a kitchen scale and a GPU; a canteen or household partner for real testing.",
+  "source": "Discover Sustainability (Springer Nature)",
+  "summary": "Homes produce more than 60% of all food waste, but nobody can measure it well, so the UN goal of halving food waste by 2030 is hard to track. Oregon State researchers built a compost bin that photographs and weighs each throw-away, lets people label it by voice, and shows their waste in a phone app. They tried existing food-recognition models and found they do not work on mixed, half-eaten waste, because training photos show nice plates of food. The next step is putting 50 bins in homes to build the missing photo dataset.",
+  "techniques": [
+   "Camera plus scale in one bin",
+   "Fine-tuning an open segmentation model (YOLO)",
+   "Voice labeling with speech recognition",
+   "Phone app with waste analytics"
+  ],
+  "terms": [
+   {
+    "meaning": "Outlining each object in a photo pixel by pixel, not just drawing a box.",
+    "term": "Segmentation"
+   },
+   {
+    "meaning": "A popular, fast, open-source family of object-finding models.",
+    "term": "YOLO"
+   },
+   {
+    "meaning": "When a model trained on one kind of photo performs badly on another kind.",
+    "term": "Domain gap"
+   },
+   {
+    "meaning": "Turning spoken words into text, used here to label waste by voice.",
+    "term": "Speech recognition"
+   }
+  ],
+  "theme": "vision",
+  "title": "Towards automatic household food waste measurement with the smart compost bin",
+  "topics": [
+   "Food waste",
+   "Image segmentation",
+   "Sustainability",
+   "Household data"
+  ],
+  "url": "https://link.springer.com/article/10.1007/s43621-026-04774-6"
+ },
+ {
+  "id": "smartphone-retina-screening-review",
+  "added": "2026-11-12",
+  "authors": "International team led by University Hospital Bonn and University of Bonn",
+  "date": "2026-10-01",
+  "feasibility": 3,
+  "fit": "Phone eye photos are often blurry, dark or badly framed, which is exactly image enhancement, the thing you did before. A year-long project could combine an open eye-disease model with an automatic 'is this photo good enough?' checker and enhancement step, then test whether it rescues photos that would otherwise be thrown away, using public eye-photo sets and, later, real phone photos from a clinic partner.",
+  "future": [
+   "Larger real-world rollout and cost studies",
+   "Minimum reporting standards for phone eye cameras",
+   "AI that picks and merges the best frames"
+  ],
+  "futureFrom": "paper",
+  "kind": "Review",
+  "needs": "Public eye-photo datasets (e.g. EyePACS, APTOS, smartphone sets) and a GPU; a clinic partner for real phone photos in semester 2. Giryes fit: image restoration and reliable networks.",
+  "source": "Progress in Retinal and Eye Research · ICT&health",
+  "summary": "Diabetes, glaucoma and other diseases quietly damage the back of the eye and cause blindness that early checks could prevent, but eye cameras and eye doctors are scarce outside big hospitals. A team led by Bonn reviewed 30 phone-based eye-camera systems and 274 studies to see whether a smartphone with a clip-on lens is good enough for screening. Their answer: yes for some jobs, mainly diabetes eye damage and glaucoma signs, and in a rural India study remote decisions from phone photos matched in-person exams in 96 of every 100 cases. The weak points are uneven photo quality across phones, privacy, rules and unclear cost.",
+  "techniques": [
+   "Clip-on lens for phone eye photos",
+   "Automatic photo quality checking",
+   "Disease-spotting image model",
+   "Remote review by eye doctors (telemedicine)"
+  ],
+  "terms": [
+   {
+    "meaning": "The light-sensing layer at the back of the eye; doctors photograph it to spot disease.",
+    "term": "Retina"
+   },
+   {
+    "meaning": "An eye disease that slowly damages the nerve from the eye to the brain, often with no early symptoms.",
+    "term": "Glaucoma"
+   },
+   {
+    "meaning": "Checking many people quickly to find the few who need a doctor.",
+    "term": "Screening"
+   },
+   {
+    "meaning": "An automatic test that rejects photos too blurry or dark to judge.",
+    "term": "Image quality check"
+   }
+  ],
+  "theme": "imaging",
+  "title": "Smartphone cameras could bring retinal screening closer",
+  "topics": [
+   "Preventable blindness",
+   "Medical imaging",
+   "Smartphone health",
+   "Giryes fit"
+  ],
+  "url": "https://www.icthealth.org/news/smartphone-cameras-could-bring-retinal-screening-closer"
+ },
+ {
+  "id": "sonyc-urban-noise-pipeline",
+  "added": "2026-11-12",
+  "authors": "Mehmet Ali Yalçınkaya (Kırşehir Ahi Evran University)",
+  "date": "2026-07-17",
+  "feasibility": 3,
+  "fit": "Audio classification with honest confidence and a map at the end, built from open data, fits your music-genre classifier experience well. A year-long project could reuse the open New York sound dataset, adapt the model to Tel Aviv street recordings, and build a noise-source dashboard tested against municipal complaint data.",
+  "future": [
+   "Use in other cities and languages of noise",
+   "Link maps to health and sleep data",
+   "Run live on street devices"
+  ],
+  "futureFrom": "inferred",
+  "kind": "Paper",
+  "needs": "The open SONYC-UST dataset, open complaint data, and a single GPU; a city or university partner for local recordings in semester 2.",
+  "source": "Scientific Reports",
+  "summary": "City noise from traffic, construction and sirens harms sleep and heart health for millions, yet cities mostly learn about it from complaint calls. This study took open recordings from 56 street microphones in New York and trained an existing audio network to say which of 35 sound types are present and how sure it is. It then mapped those sounds on a 250-metre grid by hour and day, and showed they match the city's noise complaints. The point is engineering, not accuracy records: honest confidence scores, a model that runs on small devices, and maps a city could actually use.",
+  "techniques": [
+   "Pretrained audio network (CNN14) ensemble",
+   "Confidence calibration",
+   "Export for small devices (TorchScript)",
+   "Hourly noise maps on a city grid",
+   "Check against complaint records"
+  ],
+  "terms": [
+   {
+    "meaning": "Recognizing which sounds (horn, drill, siren) occur in a recording.",
+    "term": "Sound event detection"
+   },
+   {
+    "meaning": "Making the model's 'I'm 80% sure' really be right about 80% of the time.",
+    "term": "Calibration"
+   },
+   {
+    "meaning": "A small computer next to the microphone that runs the model on the spot.",
+    "term": "Edge device"
+   },
+   {
+    "meaning": "Sounds of New York City: an open dataset from street microphones.",
+    "term": "SONYC"
+   }
+  ],
+  "theme": "audio",
+  "title": "An end-to-end deep learning pipeline for urban noise monitoring with spatiotemporal analysis",
+  "topics": [
+   "Noise pollution",
+   "Sound classification",
+   "Open data",
+   "Smart cities"
+  ],
+  "url": "https://www.nature.com/articles/s41598-026-60186-6"
+ },
+ {
+  "id": "adsb-gps-spoofing-aviation",
+  "added": "2026-11-05",
+  "authors": "Lo, Liu, Ibrahim, Chen, Akos, Walter (Stanford, CU Boulder)",
+  "date": "2026-01",
+  "feasibility": 3,
+  "fit": "Radio signals used as a sensor, like your rain-from-cell-links work, and very close to home. A year-long project could use open aircraft data to build a live map of interference, add cheap ML to catch subtler cases, and check it against the Stanford tool on known events.",
+  "future": [
+   "Add altitude-mismatch and accuracy-code detection to the public tools.",
+   "Find out whether spoofing around Kaliningrad comes from one source or several.",
+   "Add ground monitors and other data such as flight plans and ship positions."
+  ],
+  "futureFrom": "paper",
+  "kind": "Paper",
+  "needs": "Open aircraft data from the OpenSky Network and a laptop; no hardware needed.",
+  "source": "ION ITM 2026 · Stanford GPS Lab",
+  "summary": "Fake GPS signals now hit airliners far beyond war zones, from Russia and Myanmar to the India-Pakistan border and the Eastern Mediterranean, including Israel. To cope with it, you first have to know where and when it happens. This team used the position reports that aircraft broadcast openly, collected by hobbyists worldwide, and looked for impossible behavior: jumps faster than a plane can fly, or a mismatch between two altitude readings. They mapped events across two years and even saw telltale patterns, such as planes appearing to fly tight circles a few kilometers wide. Coverage is thin where airlines avoid flying, so events are likely undercounted.",
+  "techniques": [
+   "Checking if motion is physically possible",
+   "Comparing two altitude readings",
+   "Clustering affected aircraft by place and time",
+   "Filling in true position between good readings"
+  ],
+  "terms": [
+   {
+    "meaning": "Sending fake GPS signals so a receiver believes it is somewhere else.",
+    "term": "Spoofing"
+   },
+   {
+    "meaning": "Drowning out GPS signals with radio noise so they cannot be received.",
+    "term": "Jamming"
+   },
+   {
+    "meaning": "A signal planes broadcast openly, giving their position, speed and height.",
+    "term": "ADS-B"
+   },
+   {
+    "meaning": "Data collected by many volunteers with cheap receivers.",
+    "term": "Crowdsourced data"
+   }
+  ],
+  "theme": "wireless",
+  "title": "Global Incidents of Aviation Spoofing in 2024-2025 Detected with Automatic Dependent Surveillance Broadcast",
+  "topics": [
+   "GPS interference and flight safety",
+   "Radio data as a sensor",
+   "Crowdsourced data"
+  ],
+  "url": "https://web.stanford.edu/group/scpnt/gpslab/pubs/papers/Lo_ION_ITM_2026_Observations_of_Spoofing.pdf"
+ },
+ {
+  "id": "ai-blind-sweep-ultrasound-kenya",
+  "added": "2026-11-05",
+  "authors": "Willis, Young-Lin et al. (Google Research, Jacaranda Health, Northwestern)",
+  "date": "2026-10-21",
+  "feasibility": 2,
+  "fit": "This is your image-processing and ML background aimed at a problem that kills people. A year-long project could take open fetal ultrasound image sets and existing image networks, build a tool that checks whether a scan is good enough and warns the user when it is not, then test it on recordings from a clinic partner in semester 2. Suits Prof. Giryes's group's strengths in reliable neural networks.",
+  "future": [
+   "Only two sites have been tested so far, so more places and probe types need checking.",
+   "Clinicians and patients still need to learn to trust it before wider use.",
+   "The better result for large babies was exploratory and needs a proper test."
+  ],
+  "futureFrom": "inferred",
+  "kind": "News",
+  "needs": "Open fetal ultrasound image sets and a laptop with a GPU for semester 1; real sweep recordings need a clinic partner and ethics approval.",
+  "source": "Google Research blog · study in JAMA Network Open",
+  "summary": "More than 250,000 women die each year from preventable pregnancy causes, and two-thirds of people worldwide have no access to scans like ultrasound. A big reason is that reading a scan takes a trained expert. Google and partners tested a system where anyone can glide a cheap handheld probe across the belly in a set pattern, and an AI works out how far along the pregnancy is. In Chicago and Nairobi (385 women), the AI was off by about 4.2 days on average, against 4.5 days for expert scans, and it worked in Nairobi without any local retuning. Down-to-earth lessons: swappable batteries beat charging docks, and the AI's own confidence score helped catch bad sweeps.",
+  "techniques": [
+   "Video-based AI that learns from ultrasound sweeps",
+   "Fine-tuning on a small local sample",
+   "Using the AI's confidence to reject bad scans",
+   "Field test at two very different sites"
+  ],
+  "terms": [
+   {
+    "meaning": "Moving the probe over the belly in a fixed pattern, without needing to know how to read the picture.",
+    "term": "Blind sweep"
+   },
+   {
+    "meaning": "A scan that uses sound echoes to make a live picture inside the body.",
+    "term": "Ultrasound"
+   },
+   {
+    "meaning": "Retraining an existing AI a little on a small amount of new data.",
+    "term": "Fine-tuning"
+   },
+   {
+    "meaning": "The AI's own estimate of how sure it is about an answer.",
+    "term": "Confidence score"
+   }
+  ],
+  "theme": "imaging",
+  "title": "Empowering frontline maternal care with AI-assisted ultrasound",
+  "topics": [
+   "Pregnancy care in low-resource areas",
+   "Medical imaging",
+   "Reliable AI",
+   "Giryes fit"
+  ],
+  "url": "https://research.google/blog/empowering-frontline-maternal-care-with-ai-assisted-ultrasound/"
+ },
+ {
+  "id": "android-phones-earthquake-alerts",
+  "added": "2026-11-05",
+  "authors": "Allen et al. (Google, UC Berkeley)",
+  "date": "2025-07-17",
+  "feasibility": 3,
+  "fit": "Same idea as your cell-link work: many cheap, noisy, existing devices combined into one reliable signal. A year-long project could use public shake recordings and existing detection models to build a simulator testing how phone density and thresholds change warning time and false alarms for an Israeli city, ending in a planning dashboard.",
+  "future": [
+   "Do better on the largest earthquakes.",
+   "Get alerts to more people before shaking begins."
+  ],
+  "futureFrom": "inferred",
+  "kind": "News",
+  "needs": "Public seismic recordings and a laptop; real phone data is not public, so the project relies on simulation from those recordings.",
+  "source": "EurekAlert · Science, DOI 10.1126/science.ads4779",
+  "summary": "Many earthquake-prone countries cannot afford the permanent sensor networks that give people seconds to take cover. Google and Berkeley turned the motion sensors already in Android phones into a shared alarm. Across its first three years it found about 312 earthquakes a month in 98 countries, and sent about 18 million alerts a month for the stronger ones, with results the authors call comparable to national systems. Among people who felt the shaking, 36% got the alert before it started, 28% during and 23% after. Very large earthquakes remain the hardest case, as they do for every warning system.",
+  "techniques": [
+   "Combining many phone motion sensors",
+   "Fast estimation of earthquake size",
+   "User surveys to measure real performance",
+   "Simulation of warning times"
+  ],
+  "terms": [
+   {
+    "meaning": "Detecting the first waves and alerting people before strong shaking arrives.",
+    "term": "Early warning"
+   },
+   {
+    "meaning": "The phone's motion sensor, the same one that rotates your screen.",
+    "term": "Accelerometer"
+   },
+   {
+    "meaning": "The standard scale of an earthquake's size.",
+    "term": "Magnitude"
+   },
+   {
+    "meaning": "An alert sent when no dangerous shaking comes.",
+    "term": "False alarm"
+   }
+  ],
+  "theme": "impact",
+  "title": "Global earthquake detection and warning using Android phones",
+  "topics": [
+   "Earthquakes",
+   "Phones as sensors",
+   "Deployment lessons"
+  ],
+  "url": "https://www.eurekalert.org/news-releases/1091008"
+ },
+ {
+  "id": "bengaluru-pothole-contract-app",
+  "added": "2026-11-05",
+  "authors": "Business Today Desk; app by Gaurav Sen",
+  "date": "2026-08-17",
+  "feasibility": 3,
+  "fit": "This is engineering problem solving in its purest form: known tools plus a smart link to who is responsible. A year-long project could start from the open iWatchRoadv2 code and its pothole data set, then add what they lack: tracking the same pothole across drives, grading severity, and measuring accuracy on Israeli roads with dashcam footage.",
+  "future": [
+   "Measure accuracy properly, since neither the app nor iWatchRoadv2 reports it in the text.",
+   "Check whether a pothole was really repaired on later drives.",
+   "Make models work on new roads; off-the-shelf detectors did not transfer well to Indian roads."
+  ],
+  "futureFrom": "inferred",
+  "kind": "News",
+  "needs": "Public BharatPotHole data and open iWatchRoad code on Kaggle and GitHub, plus any phone or dashcam for your own local test drives.",
+  "source": "Business Today · with iWatchRoadv2 (arXiv 2510.16375) as the open-code route",
+  "summary": "Potholes killed 9,438 people in India between 2020 and 2024, and the yearly toll rose 53%, yet finding them and getting someone to fix them is still slow and manual. A Bengaluru engineer put a dashcam, GPS and motion sensor in his car and had AI vision models sort potholes into small, medium or large. The clever step is matching each road stretch to one of about 2,900 public contracts, so each complaint names the contractor and the responsible official. In about four seconds it produces a complaint with photo and location, and one commute found 12 potholes. This is one person's demo, not a tested system, and no accuracy figures were given.",
+  "techniques": [
+   "Object detector on dashcam video",
+   "Combining GPS and bump sensing",
+   "Merging repeat sightings of one pothole by location",
+   "Matching roads to public contract records"
+  ],
+  "terms": [
+   {
+    "meaning": "A small camera on a car's windshield that records the road.",
+    "term": "Dashcam"
+   },
+   {
+    "meaning": "A motion sensor, like the one in phones, that feels the jolt of a bump.",
+    "term": "Accelerometer"
+   },
+   {
+    "meaning": "Satellite signals that tell a device where it is.",
+    "term": "GPS"
+   },
+   {
+    "meaning": "A widely used image network that draws boxes around things in a picture.",
+    "term": "Object detector (YOLO)"
+   }
+  ],
+  "theme": "vision",
+  "title": "No hiding behind potholes: Bengaluru engineer's AI app tracks road damage, names contractors",
+  "topics": [
+   "Road safety",
+   "Infrastructure upkeep",
+   "Dashcam video"
+  ],
+  "url": "https://www.businesstoday.in/technology/artificial-intelligence/story/no-hiding-behind-potholes-bengaluru-engineers-ai-app-tracks-road-damage-names-contractors-549536-2026-08-17"
+ },
+ {
+  "id": "electricity-theft-layered-ml-review",
+  "added": "2026-11-05",
+  "authors": "Apata, Ratshitanga, Davidson (review); Devdiscourse",
+  "date": "2026-08-20",
+  "feasibility": 3,
+  "fit": "This is pure signals plus ML on a problem with money attached: you already know how to pull patterns from noisy time series. A year-long project could build that three-step pipeline with existing tools on the public State Grid of China data, and test how well it holds up on different customers or a partner utility's data, with an inspector-friendly dashboard.",
+  "future": [
+   "Test the layered design in a real utility.",
+   "Set up shared benchmarks beyond one data set.",
+   "Avoid flagging innocent changes, such as a new electric car charger."
+  ],
+  "futureFrom": "paper",
+  "kind": "Review",
+  "needs": "Public State Grid of China data set and a normal laptop; a utility partner would be a bonus.",
+  "source": "Devdiscourse report on a review in Energies",
+  "summary": "In parts of sub-Saharan Africa, South Asia and Latin America, up to 30-40% of distributed electricity is lost to theft and other non-technical causes, and utilities can only send inspectors to a few homes. A review of 90 studies found the top scores come mostly from a single Chinese data set, so they may not carry over. Simple tree-based models nearly match deep networks and are easier to explain. Its advice: screen for odd patterns, rerank with a trained model, then have a person review before anyone is sent out. In a made-up example of 500 inspections a month, this finds about 300 thieves instead of 15, but it has not yet been field-tested.",
+  "techniques": [
+   "Unusual-pattern detection (autoencoders, isolation forests)",
+   "Tree-based models",
+   "Explanations for each flag",
+   "Human review before inspection"
+  ],
+  "terms": [
+   {
+    "meaning": "Electricity delivered but not paid for, through theft or billing errors.",
+    "term": "Non-technical losses"
+   },
+   {
+    "meaning": "An electricity meter that reports usage automatically every so often.",
+    "term": "Smart meter"
+   },
+   {
+    "meaning": "An ML method combining many small decision rules; good on table data.",
+    "term": "Tree-based model (gradient boosting)"
+   },
+   {
+    "meaning": "A cheap first pass that flags unusual cases for a closer look.",
+    "term": "Screening"
+   }
+  ],
+  "theme": "impact",
+  "title": "Electricity Theft Is a $89 Billion Problem: Why Smarter AI Deployment Matters More Than Bigger Models",
+  "topics": [
+   "Energy theft",
+   "Smart meter data",
+   "Deployment lessons"
+  ],
+  "url": "https://www.devdiscourse.com/article/business/3965478-electricity-theft-is-a-89-billion-problem-why-smarter-ai-deployment-matters-more-than-bigger-models"
+ },
+ {
+  "id": "nist-robotic-recycling-review",
+  "added": "2026-11-05",
+  "authors": "Haldankar, Schumacher (NIST)",
+  "date": "2026-10-30",
+  "feasibility": 3,
+  "fit": "This tells you where a useful project lies: not the robot arm, but the camera. A year-long project could combine an existing object detector with open waste image sets, build a dashboard that reports what is on a conveyor and how contaminated it is, and test it on recorded plant video. A Stony Brook team is already trying this with cheap GoPro video.",
+  "future": [
+   "Make robotic systems fast, reliable and affordable enough to deploy.",
+   "Overcome limits in AI performance and in the data available.",
+   "Solve the gripping problems specific to robots."
+  ],
+  "futureFrom": "paper",
+  "kind": "Paper",
+  "needs": "Public waste image sets and recorded conveyor video; no robot needed, and a local plant would be a useful partner for real footage.",
+  "source": "Waste Management (2026) · NIST · DOI 10.1016/j.wasman.2026.115830",
+  "summary": "Recycling plants must separate mixed trash fast, and a contaminated batch can mean a whole load gets thrown away. Robots with cameras were supposed to fix this. NIST researchers read the recent research and interviewed people in the industry to see what really happens on the plant floor. The surprise: many plants are stepping back from robot arms because of speed, reliability and cost, and are using the AI cameras alone to check quality and monitor the plant. Research has improved detection and grippers, but AI limits and scarce data remain open problems. The summary page gives no accuracy or cost numbers, so the full paper is worth reading.",
+  "techniques": [
+   "Survey of the research",
+   "Interviews with industry",
+   "Cameras with object detection for quality checks",
+   "Robot arms for picking"
+  ],
+  "terms": [
+   {
+    "meaning": "A plant that sorts mixed recycling into paper, plastic, metal and so on.",
+    "term": "Material recovery facility"
+   },
+   {
+    "meaning": "Wrong items or dirt in a recycling batch, which can make it worthless.",
+    "term": "Contamination"
+   },
+   {
+    "meaning": "A study combining a reading of the research with interviews of real practitioners.",
+    "term": "Mixed methods study"
+   },
+   {
+    "meaning": "The robot's hand, which has to pick up odd-shaped squashed objects.",
+    "term": "Gripper"
+   }
+  ],
+  "theme": "robotics",
+  "title": "Robotic sorting and artificial intelligence in material recovery facilities: a mixed methods study",
+  "topics": [
+   "Recycling and waste",
+   "Physical AI",
+   "Deployment lessons"
+  ],
+  "url": "https://www.nist.gov/publications/robotic-sorting-and-artificial-intelligence-material-recovery-facilities-mixed-methods"
+ },
+ {
+  "id": "padhai-child-reading-ai-africa",
+  "added": "2026-11-05",
+  "authors": "Fofana et al. (IDinsight)",
+  "date": "2026-07-27",
+  "feasibility": 2,
+  "fit": "This uses your speech background for a problem you said you care about: improving how children learn. A year-long project could fine-tune an existing open speech model on a few children's recordings in an under-served language, such as Arabic in Israeli classrooms, build a phone demo that gives each child a reading profile, and compare its scores with a teacher's.",
+  "future": [
+   "Make it work in languages with very little digital data.",
+   "Check that tools help the weakest students, not only the strong ones.",
+   "Bridge the gap between a demo and a tool a ministry can run."
+  ],
+  "futureFrom": "paper",
+  "kind": "News",
+  "needs": "An open speech model and a laptop with a GPU; children's recordings need a school partner and ethics approval.",
+  "source": "IDinsight · 2026 Yidan Prize Conference report",
+  "summary": "In sub-Saharan Africa, 89% of children cannot read a simple text by age 10, and a teacher with a crowded class cannot listen to each child read. One tool in this report, Pratham's PadhAI, has a child read aloud in Hindi to a basic Android phone; speech recognition trained on children's voices gives a word-by-word reading profile within seconds. It is reported to place children at the right literacy level about 95% of the time, offline, for about $0.50 per test. The catch: Africa has over 2,000 languages, most with very little digital data, and AI works poorly in those. These results come from the conference report rather than an independent evaluation.",
+  "techniques": [
+   "Speech recognition trained on children's voices",
+   "Word-by-word comparison with the text being read",
+   "Small models that run offline on a phone",
+   "Comparing machine scores with teacher scores"
+  ],
+  "terms": [
+   {
+    "meaning": "Software that turns spoken words into text.",
+    "term": "Speech recognition"
+   },
+   {
+    "meaning": "The World Bank's measure: children who cannot read a simple text by age 10.",
+    "term": "Learning poverty"
+   },
+   {
+    "meaning": "Retraining an existing AI a little on a small amount of new data.",
+    "term": "Fine-tuning"
+   },
+   {
+    "meaning": "Testing reading by listening to a child read aloud.",
+    "term": "Oral reading assessment"
+   }
+  ],
+  "theme": "audio",
+  "title": "Can AI strengthen foundational learning in African classrooms? Insights from the 2026 Yidan Prize Conference",
+  "topics": [
+   "Children's reading and education",
+   "Speech recognition",
+   "Low-resource settings"
+  ],
+  "url": "https://www.idinsight.org/article/can-ai-strengthen-foundational-learning-in-african-classrooms-insights-from-the-2026-yidan-prize-conference/"
+ },
+ {
+  "id": "rohingya-shelter-wash-mapping",
+  "added": "2026-11-05",
+  "authors": "Ahn, Suh, Han, Yang, Taubenböck, Cha",
+  "date": "2026-03",
+  "feasibility": 2,
+  "fit": "You take an existing network and turn images into a decision someone can act on. A year-long project could build a dashboard that suggests where the next pump or toilet helps most, then test it on another camp and against field surveys. Fits Prof. Giryes's group's strengths in computer vision and working with images.",
+  "future": [
+   "Check the maps against surveys on the ground.",
+   "Try the method in other camps and crises.",
+   "Turn the maps into advice on where to place new facilities."
+  ],
+  "futureFrom": "inferred",
+  "kind": "Paper",
+  "needs": "Sharp satellite photos are often paid or restricted, so a humanitarian data partner would help; the shelter network and open map data are public.",
+  "source": "arXiv 2511.07231",
+  "summary": "Hundreds of thousands of Rohingya refugees live in crowded camps in Bangladesh, where shared water pumps, toilets and washing spaces decide health and safety, and aid agencies must place them on tight budgets. Nobody has an up-to-date map of who lives how far from what. This team adapted Meta's ready-made image-cutting network to spot individual shelters in very sharp satellite photos from 2017 to 2025, using few labeled examples. They found living space per person fell about 14% between 2020 and 2025, and that loads on facilities rose past global benchmarks. When safety is counted, women's access was about 27% lower than men's.",
+  "techniques": [
+   "Ready-made image-cutting network",
+   "Learning from few labels",
+   "Comparing maps across years",
+   "Distance-and-demand access measure"
+  ],
+  "terms": [
+   {
+    "meaning": "Water, sanitation and hygiene: pumps, toilets and washing places.",
+    "term": "WASH"
+   },
+   {
+    "meaning": "Training an AI with a few labeled examples plus many unlabeled ones.",
+    "term": "Semi-supervised learning"
+   },
+   {
+    "meaning": "A public network from Meta that cuts out objects in any image.",
+    "term": "Segment Anything Model"
+   },
+   {
+    "meaning": "A satellite photo sharp enough to show details smaller than a meter.",
+    "term": "Sub-meter satellite image"
+   }
+  ],
+  "theme": "impact",
+  "title": "Semi-supervised Shelter Mapping for WASH Accessibility Assessment in Rohingya Refugee Camps",
+  "topics": [
+   "Refugees and humanitarian aid",
+   "Satellite images",
+   "Water and sanitation",
+   "Giryes fit"
+  ],
+  "url": "https://arxiv.org/abs/2511.07231"
+ },
+ {
+  "id": "wind-blade-drone-report-pipeline",
+  "added": "2026-11-05",
+  "authors": "Malikussaid, Gohar",
+  "date": "2026-05",
+  "feasibility": 3,
+  "fit": "Exactly your brief: known tools chained into something useful. A year-long project could reuse the public drone image set and a detector, and add the repair library, tile full-size images so tiny damage survives, and have real maintenance engineers grade the output. It works on recorded drone data, so no hardware build.",
+  "future": [
+   "Run on full-resolution images rather than shrunk ones.",
+   "Compare with real expert reports at larger scale.",
+   "Try other inspection jobs, such as railway insulators."
+  ],
+  "futureFrom": "paper",
+  "kind": "Paper",
+  "needs": "Public DTU drone image set on Mendeley Data and a laptop with a small GPU; the authors share some code on request.",
+  "source": "arXiv 2605.26533",
+  "summary": "Drones can photograph wind turbine blades, but turning those photos into a repair report still takes a human expert, which slows upkeep of clean energy. General AI chatbots that read images do badly: GPT-4V found only about 22 of every 100 small defects and made things up in about 65% of cases. This team chained existing tools instead: a defect detector finds the damage, a simple step writes down where it is, and a small language model reads a library of 42 repair procedures before drafting the report. It found about 85 of every 100 small defects and made things up in only 4% of cases. The test is small (70 images), and an AI rather than human experts graded the reports.",
+  "techniques": [
+   "Defect detector with angled boxes (YOLO)",
+   "Small language model trained on synthetic reports",
+   "Lookup in a repair-procedure library",
+   "Tiling large images"
+  ],
+  "terms": [
+   {
+    "meaning": "AI that senses and acts in the physical world, here drones checking turbines.",
+    "term": "Physical AI"
+   },
+   {
+    "meaning": "Making the model look up trusted documents before answering.",
+    "term": "Retrieval (RAFT)"
+   },
+   {
+    "meaning": "When an AI confidently states something untrue.",
+    "term": "Hallucination"
+   },
+   {
+    "meaning": "Cutting a huge image into small pieces so details are not lost.",
+    "term": "Tiling"
+   },
+   {
+    "meaning": "An AI that can look at an image and talk about it.",
+    "term": "Vision-language model"
+   }
+  ],
+  "theme": "robotics",
+  "title": "A Hybrid Vision-Language Architecture for Automated Defect Reasoning and Report Generation in Industrial Inspection",
+  "topics": [
+   "Wind farm upkeep",
+   "Physical AI",
+   "Drones",
+   "Inspection"
+  ],
+  "url": "https://arxiv.org/abs/2605.26533"
+ },
+ {
+  "id": "yolo-construction-near-miss",
+  "added": "2026-11-05",
+  "authors": "Ali, Alzarrad, Chowdhury, Narman (Marshall University)",
+  "date": "2026-06-12",
+  "feasibility": 3,
+  "fit": "The gaps are the project: turn pixels into real metres using motion and camera geometry from your Video Processing course, follow people and machines across frames, and build a tool that alerts on genuinely risky moments. Over a year, you could test it on real footage from a construction partner.",
+  "future": [
+   "Calibrate the camera so distances are real metres.",
+   "Test on real site footage with known camera placement, weather and lighting.",
+   "Measure speed and memory on small on-site computers."
+  ],
+  "futureFrom": "paper",
+  "kind": "Paper",
+  "needs": "Public videos and open detectors for semester 1; real site footage needs a construction company partner.",
+  "source": "Frontiers in Built Environment · DOI 10.3389/fbuil.2026.1827664",
+  "summary": "On building sites, a person too close to a machine is the warning sign before an injury, but nobody can watch every camera all day. This team took 24 ready-made image networks with no retraining and ran them on 38 public construction videos, flagging a near-miss when a person and a machine came too close in the picture. The best one caught nearly every person and machine, and about 88 of every 100 near-misses, while the smallest models missed almost everything. It is a warning about the limits too: only 18 frames contained a near-miss, the distance was measured in pixels rather than metres, and the footage was not from a real site camera.",
+  "techniques": [
+   "Ready-made object detectors",
+   "Simple distance rule between person and machine",
+   "Expert-corrected labels",
+   "Comparison across many model sizes"
+  ],
+  "terms": [
+   {
+    "meaning": "A dangerous moment that could have caused an injury but did not.",
+    "term": "Near-miss"
+   },
+   {
+    "meaning": "A family of fast, widely used networks that draw boxes around things in images.",
+    "term": "YOLO"
+   },
+   {
+    "meaning": "Distance measured on the screen, which changes with how far the camera is.",
+    "term": "Pixel distance"
+   },
+   {
+    "meaning": "Following the same object from one video frame to the next.",
+    "term": "Tracking"
+   }
+  ],
+  "theme": "vision",
+  "title": "Benchmarking YOLOv8-YOLOv12 models for image-space near-miss detection in construction safety",
+  "topics": [
+   "Workplace safety",
+   "Construction",
+   "Video analytics"
+  ],
+  "url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2026.1827664/full"
+ },
+ {
   "id": "amplify-jvp-heart-failure",
   "added": "2026-10-31",
   "authors": "Abnousi F., Kang G., Giacomini J., Yeung A., Zarafshar S., Vesom N., Ashley E., Harrington R., Yong C.",
